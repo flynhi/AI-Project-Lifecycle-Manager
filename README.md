@@ -18,7 +18,7 @@ Invoke the skill using your agent's supported skill mechanism. If slash commands
 
 ## Install
 
-Copy `skills/project-lifecycle-manager/` into the skill directory supported by your coding agent. See [Installation](docs/INSTALLATION.md) and [Commands](docs/COMMANDS.md).
+Copy `skills/project-lifecycle-manager/` into the skill directory supported by your coding agent. See [Installation](docs/INSTALLATION.md) for documented paths and invocation examples, and [Commands](docs/COMMANDS.md) for workflow usage.
 
 ## Design principles
 
@@ -36,13 +36,23 @@ skills/project-lifecycle-manager/
   SKILL.md
   references/
   templates/
+scripts/
+examples/
 docs/
 integrations/
+.github/workflows/
 ```
 
-## Status
+## Project status
 
-Initial core skill and documentation scaffold. Platform-specific adapters, automated validation, and expanded examples are planned.
+The initial portable skill, five lifecycle workflows, documentation templates, repository validator, GitHub Actions validation workflow, and sample project fixture are implemented.
+
+- Automated checks validate skill frontmatter, required files, and repository-local Markdown links.
+- CI runs the sample project's unit tests.
+- Manual behavior testing across Codex, Claude Code, and Antigravity is still required before claiming cross-agent compatibility.
+- Platform installation guidance is documented; host-specific behavior should be verified against the linked official documentation.
+
+See [Testing the Skill](docs/TESTING.md) for validation and manual evaluation steps.
 
 ## License
 
