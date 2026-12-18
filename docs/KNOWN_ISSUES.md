@@ -9,7 +9,7 @@
 | ID | Severity | Status | Issue | Evidence / impact | Recommended action |
 |---|---|---|---|---|---|
 | KI-001 | Medium | OPEN | Cross-agent behavioral compatibility is only partly verified | Claude Code: 5/5 workflows met expectations ([record](compatibility/claude-code-2026-12-18.md)), discovery untested. Codex and Antigravity: no records | Run [RUN_GUIDE.md](compatibility/RUN_GUIDE.md) in Codex and Antigravity |
-| KI-002 | Low | OPEN | Validator uses lightweight parsing | `scripts/validate_skill.py` uses simple frontmatter line parsing and a Markdown-link regex | Evaluate official validator and parser edge cases |
+| KI-002 | Low | MITIGATED | Validator uses lightweight parsing | `scripts/validate_skill.py` uses simple frontmatter line parsing and a Markdown-link regex. Since 2026-12-18 CI also runs the official `skills-ref` 0.1.1 validator (passes) | Keep the local script for link checks; see KI-009 |
 | KI-003 | Medium | CLOSED | PR description contained a stale validation statement | PR #1 was merged on 2026-12-18; the body no longer matters for `main` | None |
 | KI-004 | Low | OPEN | The owner's own local working tree has not been inspected | The 2026-12-18 audits used the GitHub API and a fresh clone (clean); uncommitted changes on the owner's machine, if any, are UNKNOWN | Run `git status` in the owner's checkout before applying this package |
 | KI-005 | Low | OPEN | CI toolchain versions are broad | Workflow uses Python `3.x`, `actions/checkout@v4`, `actions/setup-python@v5` | Decide and document a supported Python range; consider action SHA pinning |

@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Nothing yet.
+
+## [0.1.0] - 2026-12-18
+
+First tagged release (`v0.1.0`). Includes everything below.
+
+- Validate the skill with the official Agent Skills reference validator (`skills-ref` 0.1.1, `agentskills validate`): passed. CI now runs it on every push and pull request.
+- Known gaps at release: Codex may skip the test step when started without the `$project-lifecycle-manager` prefix; Antigravity's Customizations listing of the skill is unconfirmed.
 - Record Windows compatibility runs for Claude Code (fresh sessions, explicit and auto-selected), Codex CLI and Antigravity IDE in `docs/compatibility/`.
 - Audit and sync now require running the documented test command (skip only if it would modify tracked files, need network access, or install dependencies), and sync is limited to documentation records (no code, test, comment or README edits). Prompted by Codex skipping tests and editing code during sync.
 - Record the first cross-agent test run (Claude Code, 5 workflows) in `docs/compatibility/`.
@@ -25,7 +33,7 @@ All notable changes to this project are documented here.
 - Add `.gitignore` for Python bytecode caches and local environment files.
 - Document the companion `agent-architect` repository in the handover.
 
-### Foundation (PR #1, merged to `main` 2026-12-18; not yet released or tagged)
+### Foundation (PR #1, merged to `main` 2026-12-18)
 
 - Add the universal project lifecycle skill core.
 - Define init, audit, handoff, takeover, and sync workflows.
