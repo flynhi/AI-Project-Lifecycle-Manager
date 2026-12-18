@@ -61,9 +61,9 @@ integrations/
 
 ## Project status
 
-The portable skill, five lifecycle workflows, documentation templates, repository validator, GitHub Actions validation workflow, and sample project fixture are implemented. The latest observed CI run passed the validator and all three sample unit tests.
+Current release: [v0.1.0](https://github.com/flynhi/AI-Project-Lifecycle-Manager/releases/tag/v0.1.0). The portable skill, five lifecycle workflows, documentation templates, repository validator, GitHub Actions validation workflow, and sample project fixture are implemented. CI runs the local validator, the official Agent Skills validator (`skills-ref`), and the sample unit tests.
 
-Manual behavior testing across Codex, Claude Code, and Antigravity is still required before claiming cross-agent compatibility. See [Project Status](docs/PROJECT_STATUS.md) and [Testing the Skill](docs/TESTING.md).
+All five workflows have been run in Claude Code, Codex, and Antigravity (records in `docs/compatibility/`). Known gaps: Codex may skip the test step when started without the `$project-lifecycle-manager` prefix, and the skill's listing in Antigravity's Customizations menu is unconfirmed. See [Project Status](docs/PROJECT_STATUS.md) and [Testing the Skill](docs/TESTING.md).
 
 ## License
 

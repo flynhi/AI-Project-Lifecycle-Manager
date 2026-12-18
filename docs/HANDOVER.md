@@ -30,9 +30,9 @@ Overall status: **IN_PROGRESS**. The foundation is on `main` and passes CI. Cros
 | Validator + CI (FR-008) | COMPLETED | CI run `50277897782` passed; re-run locally 2026-12-18: PASS |
 | Sample fixture (FR-009) | COMPLETED | 3/3 unit tests pass; used for the Claude Code run |
 | Cross-host verification (FR-010) | IN_PROGRESS | [Claude Code record](compatibility/claude-code-2026-12-18.md); Codex, Antigravity not run |
-| Official Agent Skills validation | NOT_STARTED | Not run |
+| Official Agent Skills validation | COMPLETED | `skills-ref` 0.1.1: PASS (2026-12-18); runs in CI |
 | Merge to `main` | COMPLETED | PR #1 squash-merged; CI run `50287624293` passed on `main` |
-| Release / tag | NOT_STARTED | No tags or releases |
+| Release / tag | COMPLETED | `v0.1.0` tagged and released 2026-12-18 |
 
 Known problems: see [Known Issues](KNOWN_ISSUES.md) (KI-001 to KI-011). The most important open one is KI-001 (cross-host behavior only partly verified).
 
@@ -92,7 +92,7 @@ Open decisions for the owner: `AGENTS.md` vs `AI_CONTEXT.md` as the default cont
 | T-03 | Manual evaluation in Codex | P0 | NOT_STARTED | Codex access | same | 5 records | same |
 | T-04 | Manual evaluation in Antigravity | P0 | NOT_STARTED | Antigravity access | same | 5 records | same |
 | T-05 | Fix skill text for any failures found in T-02 to T-04 | P0 | NOT_STARTED | T-02 to T-04 | `skills/project-lifecycle-manager/` | Instructions corrected | Failing scenario re-run passes; validator passes |
-| T-06 | Run the official Agent Skills validator | P1 | NOT_STARTED | Validator availability | `SKILL.md` | Recorded result and version | Result recorded in `PROJECT_STATUS.md` |
+| T-06 | Run the official Agent Skills validator | P1 | COMPLETED (`skills-ref` 0.1.1, PASS) | Validator availability | `SKILL.md` | Recorded result and version | Result recorded in `PROJECT_STATUS.md` |
 | T-07 | Update PR #1 description (KI-003) | P1 | DEPRECATED (PR merged) | Owner approval to edit PR | PR #1 | Accurate PR body | States CI pass, local re-run, manual tests pending |
 | T-08 | Decide merge strategy and merge PR #1 (KI-006, KI-008) | P1 | COMPLETED (squash merge) | Owner decision, T-01 | — | Skill on `main` | CI passes on `main` |
 | T-09 | Harden validator (KI-009) | P2 | NOT_STARTED | T-06 findings | `scripts/validate_skill.py` | Robust parsing | Negative test cases added and passing |
@@ -109,7 +109,7 @@ Open decisions for the owner: `AGENTS.md` vs `AI_CONTEXT.md` as the default cont
 6. T-02: finish Claude Code by checking `/project-lifecycle-manager` appears and running the takeover in a new session.
 7. T-05: fix only instructions proven wrong by a recorded failure; re-run that scenario.
 8. Update `PROJECT_STATUS.md`, `KNOWN_ISSUES.md`, `CHANGELOG.md` to match.
-9. T-06: run the official validator if available and record the result.
+9. T-06 is done (official validator passes and runs in CI); `v0.1.0` is released.
 10. Ask the owner to approve T-07 and T-08. Do not edit the PR or merge on your own.
 
 ## H. Instructions for the next AI agent
