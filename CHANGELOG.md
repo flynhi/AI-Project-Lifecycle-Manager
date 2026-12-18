@@ -5,7 +5,7 @@ All notable changes to this project are documented here.
 ## Unreleased
 
 - Record Windows compatibility runs for Claude Code (fresh sessions, explicit and auto-selected), Codex CLI and Antigravity IDE in `docs/compatibility/`.
-- Audit and sync now require running the documented test command (skip only if it would modify tracked files, need network access, or install dependencies). Earlier wording: the workflows said to run the documented test command, and sync is limited to documentation records (no code, test, comment or README edits), after Codex skipped tests and edited code during sync.
+- Audit and sync now require running the documented test command (skip only if it would modify tracked files, need network access, or install dependencies), and sync is limited to documentation records (no code, test, comment or README edits). Prompted by Codex skipping tests and editing code during sync.
 - Record the first cross-agent test run (Claude Code, 5 workflows) in `docs/compatibility/`.
 - Add a cross-agent run guide and `scripts/plm-test.sh` helper for Codex, Antigravity and Claude Code.
 - Add a sync scenario to `docs/TESTING.md`.
