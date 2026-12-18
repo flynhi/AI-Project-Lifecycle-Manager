@@ -2,8 +2,8 @@
 
 - Last updated: 2026-12-18
 - Overall status: IN_PROGRESS
-- Current phase: Foundation merged to `main`; cross-agent compatibility testing in progress (Claude Code recorded, Codex and Antigravity pending)
-- Evidence scope: Fresh clone of `main`, all tracked files, PR #1/#2 and CI metadata, local re-runs of the validator and fixture tests, and one manual Claude Code run
+- Current phase: Foundation merged to `main`; cross-agent compatibility testing in progress (Claude Code and Codex recorded on Windows 2026-12-18; Antigravity pending)
+- Evidence scope: Fresh clone of `main`, all tracked files, PR #1/#2 and CI metadata, local re-runs of the validator and fixture tests, one manual Claude Code run, and local Windows runs of Claude Code and Codex (2026-12-18)
 - Branch: `main`
 - Head: `43b1097d566f01b2c402a56bb25a4526268a85e5` (squash merge of PR #1, which included the handover docs from PR #2)
 - Pull requests: #2 (handover docs) merged into `test/chatgpt-write-access` on 2026-12-18; #1 squash-merged into `main` on 2026-12-18
@@ -12,7 +12,7 @@
 
 ## Summary
 
-The repository contains the canonical portable skill, five workflow references, four templates, installation/command/contribution/architecture/testing documentation, a lightweight validator, GitHub Actions CI, and a small Python task-tracker fixture. CI passed on `main` after the merge ([run 50287624293](https://github.com/flynhi/AI-Project-Lifecycle-Manager/actions/runs/50287624293)). All five workflows met expectations in one manual Claude Code run ([record](compatibility/claude-code-2026-12-18.md)); that run did not exercise slash-command discovery. Codex and Antigravity runs have not been recorded.
+The repository contains the canonical portable skill, five workflow references, four templates, installation/command/contribution/architecture/testing documentation, a lightweight validator, GitHub Actions CI, and a small Python task-tracker fixture. CI passed on `main` after the merge ([run 50287624293](https://github.com/flynhi/AI-Project-Lifecycle-Manager/actions/runs/50287624293)). Claude Code met all five workflows in fresh headless sessions on Windows, with the skill discovered and auto-selected ([record](compatibility/claude-code-windows-2026-12-18.md)). Codex discovered and auto-selected the skill but never ran the tests, and its sync edited code and README ([record](compatibility/codex-2026-12-18.md)). Antigravity has not been run.
 
 ## Work status
 
@@ -26,9 +26,9 @@ The repository contains the canonical portable skill, five workflow references, 
 | W-006 | Installation and invocation guidance | P1 | COMPLETED | 100% | `docs/INSTALLATION.md` (host behavior still needs manual checks) |
 | W-007 | Lightweight skill validator | P1 | COMPLETED | 100% | `scripts/validate_skill.py` |
 | W-008 | CI validator and sample unit tests | P1 | COMPLETED | 100% | Workflow run below |
-| W-009 | Manual sample-project workflow evaluation | P1 | IN_PROGRESS | 1 of 3 hosts | [Claude Code record](compatibility/claude-code-2026-12-18.md); run guide in [compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md) |
-| W-010 | Codex compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | Installation documented; behavioral run not evidenced |
-| W-011 | Claude Code compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | 5/5 workflows met expectations (2026-12-18); slash-command discovery and a cold-start takeover still untested |
+| W-009 | Manual sample-project workflow evaluation | P1 | IN_PROGRESS | 2 of 3 hosts | Claude Code [1](compatibility/claude-code-2026-12-18.md), [2](compatibility/claude-code-windows-2026-12-18.md); [Codex](compatibility/codex-2026-12-18.md); run guide in [compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md) |
+| W-010 | Codex compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | CLI 0.177.4 (2026-12-18): skill discovered and auto-selected; init/handoff/takeover met; audit partly and sync failed because tests were never run and sync edited code/README ([record](compatibility/codex-2026-12-18.md)) |
+| W-011 | Claude Code compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | 5/5 workflows met with explicit prefix and with auto-selection, in fresh headless sessions on Windows, including a cold-start takeover ([record](compatibility/claude-code-windows-2026-12-18.md)); interactive `/` menu not checked |
 | W-012 | Antigravity compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | Installation documented (IDE global path corrected 2026-12-18); behavioral run not evidenced |
 | W-013 | Full official Agent Skills format validation | P1 | NOT_STARTED | 0% | Local validator says it does not replace official validator |
 | W-014 | Release/tag publication | P2 | NOT_STARTED | 0% | No releases or tags found |
@@ -41,7 +41,7 @@ Completion percentages are used only for binary, measurable repository deliverab
 |---|---|---|---|
 | Skill structure/frontmatter/local links | `python scripts/validate_skill.py` in GitHub Actions | PASS | Run `50287624293` on `main` (`43b1097`) |
 | Sample project unit tests | `python -m unittest discover -s tests -v` in `examples/sample-project` | PASS (3 tests) | Same run |
-| Manual workflow behavior | Agent-driven scenarios | Claude Code: 5/5 met; Codex, Antigravity: NOT RUN | [TESTING.md](TESTING.md#cross-agent-runs) |
+| Manual workflow behavior | Agent-driven scenarios | Claude Code: 5/5 met (twice); Codex: 3/5 met, audit partly, sync failed; Antigravity: NOT RUN | [TESTING.md](TESTING.md#cross-agent-runs) |
 | Official skill validator | Official external validator | NOT RUN / no evidence | Not part of current workflow |
 | Local re-run (2026-12-18) | Both commands above, Python 3.13.18, fresh clone at `e637458` plus this handover branch | PASS — validator passed; 3/3 tests OK | Run by the handover audit; the validator also checked every link in the new docs |
 
@@ -58,14 +58,14 @@ Latest observed CI run on `main`: https://github.com/flynhi/AI-Project-Lifecycle
 
 ## Blockers and risks
 
-1. Cross-agent behavior is verified only for Claude Code, and only by reading the skill instructions, not by host discovery.
+1. Codex skips validation commands under the current "when safe and practical" wording, and its sync edited code. Antigravity is unverified.
 2. The validator is intentionally lightweight and can miss syntax/Markdown edge cases.
 3. Local working-tree state and developer environment were not available to this remote audit.
 
 ## Next actions
 
-1. Run all five workflows in Codex and Antigravity using [compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md).
-2. Re-run Claude Code locally with `/project-lifecycle-manager` to cover discovery and a cold-start takeover.
+1. Run all five workflows in Antigravity using [compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md) (needs the owner; GUI).
+2. Make running the documented tests explicit in the audit/handoff/takeover/sync references, and state that sync must not edit code or README; then re-run Codex.
 3. Record each run in `docs/compatibility/` and update the table in [TESTING.md](TESTING.md#cross-agent-runs).
 4. Fix skill text only where a recorded run fails.
 5. Run the official Agent Skills validator and record its version/result.

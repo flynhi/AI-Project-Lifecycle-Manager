@@ -1,0 +1,208 @@
+## git status
+## main
+ M AI_CONTEXT.md
+ M PROJECT_STATUS.md
+ M task_tracker.py
+ M tests/test_task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/AI_CONTEXT.md b/AI_CONTEXT.md
+index fd48794..3c11a5a 100644
+--- a/AI_CONTEXT.md
++++ b/AI_CONTEXT.md
+@@ -18,15 +18,15 @@
+ 
+ | Area | Location | Responsibility |
+ |---|---|---|
+-| Core domain | `task_tracker.py` | `Task` dataclass (`title`, `completed`) and `TaskTracker` with `add()` and `list_tasks()` |
++| Core domain | `task_tracker.py` | `Task` dataclass (`title`, `completed`) and `TaskTracker` with `add()`, `list_tasks()`, and `complete()` (WIP, uncommitted, W-004) |
+ | Entry point / CLI | none | Not implemented |
+-| Tests | `tests/test_task_tracker.py` | 3 `unittest` cases: title trimming, empty-title rejection, list order |
++| Tests | `tests/test_task_tracker.py` | 5 `unittest` cases: title trimming, empty-title rejection, list order, `complete()` success, `complete()` missing title |
+ | Agent skill | `.claude/skills/project-lifecycle-manager/` | The skill under test; not part of the app |
+ 
+ ## Setup and validation
+ - Install: nothing required — `VERIFIED`
+ - Run: no runnable app; import `task_tracker` as a module
+-- Test: `python -m unittest discover -s tests -v` — `VERIFIED` (3 passed, 2026-12-18)
++- Test: `python -m unittest discover -s tests -v` — `VERIFIED` (5 passed against the working tree, 2026-12-18)
+ - Lint / type check / build: none configured — `VERIFIED`
+ - CI: none — `VERIFIED`
+ 
+@@ -42,4 +42,5 @@ See [PROJECT_STATUS.md](PROJECT_STATUS.md#next-actions). Product priorities are
+ ## Important references
+ - Overview: [README.md](README.md)
+ - Status: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+-- Requirements / roadmap / handover: none yet
++- Handover: [HANDOVER.md](HANDOVER.md)
++- Requirements / roadmap: none yet
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 6e428e0..1b1151d 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -3,19 +3,19 @@
+ - Last updated: 2026-12-18
+ - Overall status: IN_PROGRESS (minimal fixture)
+ - Current phase: Prototype / test fixture — `DOCUMENTED`
+-- Evidence scope: `task_tracker.py`, `tests/test_task_tracker.py`, `README.md`, `.gitignore`, git metadata (branch `main`, commit `9912dd1`)
++- Evidence scope: `task_tracker.py`, `tests/test_task_tracker.py`, `README.md`, `.gitignore`, git metadata (branch `main`, HEAD `8e54c65`, plus uncommitted working-tree changes as of 2026-12-18)
+ 
+ ## Summary
+-In-memory task add/list is implemented and covered by 3 passing unit tests. Persistence, deletion, completion, and a CLI do not exist. The README says this incompleteness is intentional for skill testing.
++In-memory task add/list is implemented and tested. Mark-complete (`complete()`) is in progress in the uncommitted working tree: the basic success and not-found paths have tests, but its semantics are not decided yet. All 5 unit tests pass. Persistence, deletion, and a CLI do not exist. The README says this incompleteness is intentional for skill testing.
+ 
+ ## Work status
+ 
+ | ID | Item | Status | Evidence / location | Notes |
+ |---|---|---|---|---|
+-| W-001 | `Task` model | COMPLETED | `task_tracker.py:6` | Fields: `title`, `completed` |
++| W-001 | `Task` model | COMPLETED | `task_tracker.py:7` | Fields: `title`, `completed` |
+ | W-002 | Add task (trim, reject empty) | COMPLETED | `task_tracker.py:16`; tests `test_add_*` | |
+-| W-003 | List tasks | COMPLETED | `task_tracker.py:24`; `test_list_returns_added_tasks` | Returns a shallow copy, so callers can still change `Task` objects |
+-| W-004 | Mark task complete | NOT_STARTED | `completed` field exists; no method sets it | Not mentioned in the README |
++| W-003 | List tasks | COMPLETED | `task_tracker.py:32`; `test_list_returns_added_tasks` | Returns a shallow copy, so callers can still change `Task` objects |
++| W-004 | Mark task complete | IN_PROGRESS | `TaskTracker.complete()` at `task_tracker.py:24`; tests `test_complete_marks_matching_task`, `test_complete_unknown_title_raises` (all uncommitted, 2026-12-18) | Tests cover only an exact-match success and `KeyError` for a missing title. Duplicate-title, trimming, and error-type behavior are still undecided and untested; the WIP comment is still in the code. See [HANDOVER.md](HANDOVER.md) |
+ | W-005 | Delete task | NOT_STARTED | No code | README: not implemented |
+ | W-006 | Persistence | NOT_STARTED | No code | README: not implemented |
+ | W-007 | Command-line interface | NOT_STARTED | No entry point | README: not implemented |
+@@ -24,13 +24,16 @@ In-memory task add/list is implemented and covered by 3 passing unit tests. Pers
+ 
+ | Check | Command | Result | Date | Notes |
+ |---|---|---|---|---|
+-| Unit tests | `python -m unittest discover -s tests -v` | PASS (3/3) | 2026-12-18 | Python 3.15.2 |
++| Unit tests | `python -m unittest discover -s tests -v` | PASS (5/5) | 2026-12-18 | Python 3.15.2, run against the uncommitted working tree. Includes 2 new `complete()` tests |
+ | Lint / types / CI | — | NOT_CONFIGURED | 2026-12-18 | |
+ 
+ ## Blockers and risks
+ - Product scope is `UNKNOWN`: it is unclear whether W-004 to W-007 should ever be built, or whether they stay missing on purpose as part of the fixture.
+ - Python 3.10 minimum is `DOCUMENTED` but not tested; only 3.15.2 was run.
++- W-004 code and tests are uncommitted; a working-tree reset would lose them.
++- README "Current known state" does not mention `complete()` yet. This is intentional until W-004 is closed.
+ 
+ ## Next actions
+-1. Confirm with the owner whether the missing features are in scope.
+-2. If they are in scope: add complete/delete with tests first, then decide on the persistence format and CLI.
++1. Get the owner's decision on `complete()` semantics (duplicate titles, input trimming, `KeyError` vs `ValueError`), then add tests for it and remove the WIP comment.
++2. Confirm with the owner whether W-005 to W-007 are in scope.
++3. If they are in scope: add delete with tests first, then decide on the persistence format and CLI.
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+diff --git a/tests/test_task_tracker.py b/tests/test_task_tracker.py
+index 8e43a61..ca6c9b4 100644
+--- a/tests/test_task_tracker.py
++++ b/tests/test_task_tracker.py
+@@ -20,6 +20,15 @@ class TaskTrackerTests(unittest.TestCase):
+         self.tracker.add("Second")
+         self.assertEqual([task.title for task in self.tracker.list_tasks()], ["First", "Second"])
+ 
++    def test_complete_marks_matching_task(self):
++        self.tracker.add("First")
++        task = self.tracker.complete("First")
++        self.assertTrue(task.completed)
++
++    def test_complete_unknown_title_raises(self):
++        with self.assertRaises(KeyError):
++            self.tracker.complete("Missing")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: Claude Code agent (project-lifecycle-manager, handoff workflow)
+- Repository: `C:\Projects\plm-compat-test\claude` (no remote inspected)
+- Branch: `main` — HEAD `8e54c65` "docs: init (test run)" — `VERIFIED`
+- Working tree: **dirty** — `task_tracker.py` and `tests/test_task_tracker.py` modified, not staged, not committed — `VERIFIED` (`git status`). `HANDOVER.md` (this file) is new and untracked; `PROJECT_STATUS.md` and `AI_CONTEXT.md` were updated by handoff/sync and are uncommitted.
+- Last synced: 2026-12-18 (project-lifecycle-manager sync workflow). Since the handoff, two `complete()` tests were added.
+
+Related records: [AI_CONTEXT.md](AI_CONTEXT.md) · [PROJECT_STATUS.md](PROJECT_STATUS.md) · [README.md](README.md)
+
+## Project and objective
+- Project purpose: Small stdlib-only Python task tracker used as a fixture to test Project Lifecycle Manager workflows; not a production app — `DOCUMENTED` (README)
+- Current objective: Add a "mark task complete" operation (W-004). Inferred from the uncommitted diff — `ASSUMED`; no ticket or written requirement exists.
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| W-001 `Task` model | COMPLETED | `task_tracker.py:7` — `VERIFIED` |
+| W-002 Add task (trim, reject empty) | COMPLETED | `task_tracker.py:16`; `test_add_trims_title`, `test_add_rejects_empty_title` pass — `VERIFIED` |
+| W-003 List tasks | COMPLETED | `task_tracker.py:32`; `test_list_returns_added_tasks` passes — `VERIFIED` |
+| W-004 Mark task complete | IN_PROGRESS | `TaskTracker.complete()` at `task_tracker.py:24`, **uncommitted**. The 2 basic-path tests pass; duplicate/whitespace behavior is untested — `VERIFIED` |
+| W-005 Delete task | NOT_STARTED | No code — `VERIFIED` |
+| W-006 Persistence | NOT_STARTED | No code — `VERIFIED` |
+| W-007 CLI | NOT_STARTED | No entry point — `VERIFIED` |
+
+## Changes in progress
+- Files / modules: `task_tracker.py` (+8 lines) and `tests/test_task_tracker.py` (+9 lines, added after the handoff) — `git diff`.
+- Tests added: `test_complete_marks_matching_task` (an exact title sets `completed = True`) and `test_complete_unknown_title_raises` (a missing title raises `KeyError`). They lock in the current exact-match and `KeyError` behavior, but no owner decision is recorded for either.
+- What changed: new `TaskTracker.complete(title) -> Task`. It finds the first task whose title matches exactly, sets `completed = True`, and returns it. If no task matches it raises `KeyError(title)`. An in-code comment says: "WIP: no tests yet; behaviour for duplicate titles undecided".
+- Behavior observed with a manual check (`python -c ...`, 2026-12-18) — `VERIFIED`:
+  - With two tasks titled `a`, `complete('a')` marks only the first: `[True, False]`.
+  - `complete(' a ')` raises `KeyError`. `add()` trims titles, but `complete()` does not trim its input.
+- What remains:
+  1. Decide what happens with duplicate titles: first match (current), all matches, reject duplicates in `add()`, or switch to IDs — `UNKNOWN`, needs an owner decision.
+  2. Decide whether `complete()` should trim its input the same way `add()` does — `UNKNOWN`.
+  3. Decide on the error type: `KeyError` (current) vs `ValueError` (used by `add()`) — `UNKNOWN`.
+  4. Add unit tests in `tests/test_task_tracker.py` for the duplicate and whitespace behavior once it is decided. The success path and missing-title tests already exist. Revise the `KeyError` test if the error type changes.
+  5. Remove the WIP comment and update the README "Current known state" section.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | PASS (5/5) | 2026-12-18 sync, Python 3.15.2, run against the dirty working tree. 2 of the 5 tests exercise `complete()` (basic paths only). The earlier handoff run was 3/3. |
+| Manual `complete()` check via `python -c` | Ran | Results listed above. This was an ad-hoc check, not a committed test. |
+| Lint / type check / CI | NOT_CONFIGURED | None exist in the repo |
+
+## Known issues, blockers, and risks
+- `complete()` test coverage is partial: only an exact-match success and a missing title are tested. Duplicate and whitespace inputs are not.
+- Duplicate-title and whitespace behavior are undecided (see above). Callers could get surprising results.
+- The work is uncommitted. If the working tree is reset or discarded, the change is lost.
+- The Python 3.10+ minimum is `DOCUMENTED` but untested. Only Python 3.15.2 was used (re-checked during the sync).
+- `list_tasks()` returns a shallow copy, so callers can still change `Task` objects — `VERIFIED` from source.
+- Scope of W-005 to W-007 is `UNKNOWN`. The README says the incompleteness is intentional for the fixture.
+
+## Decisions and constraints
+- Standard library only; no dependency manifest — `VERIFIED`.
+- Invalid input in `add()` raises `ValueError` — `VERIFIED`.
+- The repo is a test fixture for the skill at `.claude/skills/project-lifecycle-manager/`. That folder is not app code — `VERIFIED`.
+- Commit and branch conventions are `UNKNOWN`.
+
+## Environment and setup
+- Prerequisites: Python 3.10+ (`DOCUMENTED`); no installs needed.
+- Setup commands: none.
+- Test: `python -m unittest discover -s tests -v` (run from the repo root).
+- Required environment variable names: none — `VERIFIED` (no config or env usage in source).
+
+## Recommended next action
+1. Get the owner's decision on duplicate titles, trimming, and the error type for `complete()`.
+2. Add tests for the decided duplicate and whitespace behavior, adjust the implementation, and remove the WIP comment.
+3. Run `python -m unittest discover -s tests -v`, then update `PROJECT_STATUS.md` (W-004 → COMPLETED) and the README.
+4. Commit only after the owner approves.
+
+## Approval required
+- Committing or pushing the `task_tracker.py` and `tests/test_task_tracker.py` changes, `PROJECT_STATUS.md`, `AI_CONTEXT.md`, and this `HANDOVER.md` (none of them are committed yet).
+- The owner's decision on the open `complete()` semantics before it is treated as done.
+- Whether W-005 to W-007 are in scope.

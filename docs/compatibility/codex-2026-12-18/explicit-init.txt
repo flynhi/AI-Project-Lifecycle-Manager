@@ -1,0 +1,33 @@
+## git status
+## main
+?? AI_CONTEXT.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Context
+
+## Project
+
+`Sample Task Tracker` is a small, in-memory Python task tracker and a fixture for manual Project Lifecycle Manager workflow evaluation. It is not a production application. See [README.md](README.md) for the project overview.
+
+## Stack and entry points
+
+- Python 3.10 or newer; no third-party dependencies are documented.
+- `task_tracker.py` defines the `Task` data model and `TaskTracker` in-memory store.
+- `tests/test_task_tracker.py` covers title trimming, empty-title rejection, and listing tasks.
+
+## Setup and validation
+
+The README documents running tests with `python -m unittest discover -s tests -v`. This command was not run during documentation initialization.
+
+## Current state and priorities
+
+The in-memory add/list behavior is implemented. Persistence, task deletion, and a command-line interface are documented as not implemented. No further product priorities are specified; confirm scope before extending the sample.
+
+## Conventions
+
+- Keep the sample small and dependency-free unless the project scope changes.
+- Preserve the current validation behavior: trim titles and reject titles that are empty after trimming.
+- Update this context and the README when verified behavior or setup changes.

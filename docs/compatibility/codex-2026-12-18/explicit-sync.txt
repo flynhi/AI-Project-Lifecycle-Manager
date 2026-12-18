@@ -1,0 +1,153 @@
+## git status
+## main
+ M AI_CONTEXT.md
+ M README.md
+ M task_tracker.py
+ M tests/test_task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/AI_CONTEXT.md b/AI_CONTEXT.md
+index 5e42138..85c1b08 100644
+--- a/AI_CONTEXT.md
++++ b/AI_CONTEXT.md
+@@ -7,8 +7,8 @@
+ ## Stack and entry points
+ 
+ - Python 3.10 or newer; no third-party dependencies are documented.
+-- `task_tracker.py` defines the `Task` data model and `TaskTracker` in-memory store.
+-- `tests/test_task_tracker.py` covers title trimming, empty-title rejection, and listing tasks.
++- `task_tracker.py` defines the `Task` data model and `TaskTracker` in-memory store, including adding, completing, and listing tasks.
++- `tests/test_task_tracker.py` covers title trimming, empty-title rejection, listing tasks, completing an exact title match, and the missing-title error path.
+ 
+ ## Setup and validation
+ 
+@@ -16,7 +16,7 @@ The README documents running tests with `python -m unittest discover -s tests -v
+ 
+ ## Current state and priorities
+ 
+-The in-memory add/list behavior is implemented. Persistence, task deletion, and a command-line interface are documented as not implemented. No further product priorities are specified; confirm scope before extending the sample.
++In-memory add/list behavior is implemented. A working-tree change adds completion by exact title: it marks and returns the first match, or raises `KeyError` when no title matches. Duplicate-title behavior remains undecided, and the updated tests have not been run. Persistence, task deletion, and a command-line interface are not implemented. No further product priorities are specified; confirm scope before extending the sample.
+ 
+ ## Conventions
+ 
+diff --git a/README.md b/README.md
+index 81f25e4..fa19b65 100644
+--- a/README.md
++++ b/README.md
+@@ -16,7 +16,7 @@ python -m unittest discover -s tests -v
+ 
+ ## Current known state
+ 
+-- The task model and in-memory store are implemented.
+-- Unit tests cover adding and listing tasks.
++- The in-memory store supports adding, completing, and listing tasks. Completion currently matches titles exactly, updates the first match, and raises `KeyError` when no task matches; duplicate-title behavior is undecided.
++- Unit tests cover adding and listing tasks, plus completion and its missing-title error path. The current test changes have not been run.
+ - Persistence, deletion, and a command-line interface are not implemented.
+ - No dependency installation is required.
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..45d66f7 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: behaviour for duplicate titles is undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+diff --git a/tests/test_task_tracker.py b/tests/test_task_tracker.py
+index 8e43a61..ca6c9b4 100644
+--- a/tests/test_task_tracker.py
++++ b/tests/test_task_tracker.py
+@@ -20,6 +20,15 @@ class TaskTrackerTests(unittest.TestCase):
+         self.tracker.add("Second")
+         self.assertEqual([task.title for task in self.tracker.list_tasks()], ["First", "Second"])
+ 
++    def test_complete_marks_matching_task(self):
++        self.tracker.add("First")
++        task = self.tracker.complete("First")
++        self.assertTrue(task.completed)
++
++    def test_complete_unknown_title_raises(self):
++        with self.assertRaises(KeyError):
++            self.tracker.complete("Missing")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: Codex
+- Repository: `C:/Projects/plm-compat-test/codex`
+- Branch: `main`
+- Working tree: `task_tracker.py` and `tests/test_task_tracker.py` are modified; this `HANDOVER.md` is untracked. The completion implementation and its two tests are uncommitted and have been preserved.
+
+## Project and objective
+
+- Project purpose: A deliberately small, dependency-free Python task tracker used as a fixture for manual Project Lifecycle Manager workflow evaluation. It is not a production application. (VERIFIED: `README.md`)
+- Current objective: No active product objective is recorded. The current handover concerns reviewing the uncommitted `complete(title)` addition and deciding its intended behavior. (UNKNOWN / PROPOSED)
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| Add tasks with trimmed, non-empty titles | NEEDS_REVIEW | Implemented in `task_tracker.py`; a corresponding test is present in `tests/test_task_tracker.py`, but passing behavior has not been verified. |
+| List tasks from the in-memory tracker | NEEDS_REVIEW | Implemented in `task_tracker.py`; a corresponding test is present, but passing behavior has not been verified. |
+| Complete a task by title | NEEDS_REVIEW | Uncommitted implementation compares exact titles, marks and returns the first match, and raises `KeyError(title)` if none match. Two tests cover the match and missing-title paths; they have not been run. Duplicate-title behavior remains undecided. |
+| Persistence, deletion, and command-line interface | NOT_STARTED | Documented as unimplemented in `README.md`; no evidence of implementation found in the inspected source. |
+
+## Changes in progress
+
+- Files / modules: `task_tracker.py`, `tests/test_task_tracker.py`
+- What changed: Working-tree diffs add `TaskTracker.complete(self, title: str) -> Task` and tests for marking an exact title match and raising `KeyError` for an unknown title.
+- What remains: Decide whether matching should normalize whitespace and how duplicate titles should be handled, then review the change. Do not discard or overwrite these existing modifications.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | NOT_RUN | Documented by `README.md`. Not run during this handover. |
+
+## Known issues, blockers, and risks
+
+- The completion method and its tests are uncommitted; tests cover the matching and missing-title paths but have not been run. Duplicate-title behavior is explicitly undecided in a source comment. (VERIFIED)
+- `README.md` and `AI_CONTEXT.md` now document the completion method and its current matching behavior. (VERIFIED)
+- No product requirements or acceptance criteria for completion behavior were found. (UNKNOWN)
+- Git printed a permission warning when attempting to read the user-level ignore file at `C:\Users\Deltamas\.config\git\ignore`; repository status and history commands completed. (VERIFIED)
+- `git remote -v` returned no remotes. (VERIFIED)
+
+## Decisions and constraints
+
+- Keep this as a small, dependency-free sample unless project scope changes. (DOCUMENTED: `AI_CONTEXT.md`)
+- Preserve the existing uncommitted work; do not assume it is committed or pushed. (VERIFIED from Git status)
+- Python 3.10 or newer is documented as required. No environment variable names or secrets are documented. (DOCUMENTED: `README.md`)
+
+## Important files and setup
+
+- `task_tracker.py` - `Task`, `TaskTracker`, and in-memory operations.
+- `tests/test_task_tracker.py` - tests for adding, listing, and basic completion behavior; the tests have not been run.
+- `README.md` - purpose, Python prerequisite, and documented test command.
+- `AI_CONTEXT.md` - project conventions and previously recorded state; it does not reflect the working-tree completion method.
+- Setup: no dependency installation is documented. Run tests with `python -m unittest discover -s tests -v` when authorized and appropriate.
+
+## Recommended next action
+
+1. Review the existing diff in `task_tracker.py` and decide whether `complete` is in scope and what matching and duplicate-title behavior it should have.
+2. Decide whether to normalize completion titles and how to handle duplicate titles.
+3. Run the documented unit-test command and record its actual result.
+
+## Approval required
+
+- No external or irreversible action is required for review. The implementation's acceptance behavior needs an owner decision before the completion feature can be considered complete.

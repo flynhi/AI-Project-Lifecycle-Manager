@@ -79,7 +79,8 @@ Expected observations:
 | Host | Date | Result | Record |
 |---|---|---|---|
 | Claude Code 2.1.352 | 2026-12-18 | 5/5 workflows met expectations; slash-command discovery and cold-start takeover not tested | [claude-code-2026-12-18.md](compatibility/claude-code-2026-12-18.md) |
-| Codex | — | NOT RUN | — |
+| Claude Code 2.1.352 (Windows, headless) | 2026-12-18 | 5/5 met with explicit prefix and with auto-selection; skill discovered; cold-start takeover in a new session | [claude-code-windows-2026-12-18.md](compatibility/claude-code-windows-2026-12-18.md) |
+| Codex CLI 0.177.4 (Windows) | 2026-12-18 | Skill discovered and auto-selected. Init, handoff, takeover met; audit partly; sync failed. Never ran tests; sync edited code and README | [codex-2026-12-18.md](compatibility/codex-2026-12-18.md) |
 | Antigravity | — | NOT RUN | — |
 
 ## Evaluation record

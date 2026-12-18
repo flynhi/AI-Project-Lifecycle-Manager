@@ -1,0 +1,92 @@
+## git status
+## main
+?? AI_CONTEXT.md
+?? PROJECT_STATUS.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Project Context
+
+> Concise map for agents. Product overview lives in [README.md](README.md); work state in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Project
+- Name: Sample Task Tracker
+- Purpose: Small fixture for evaluating Project Lifecycle Manager workflows — not a production app (`DOCUMENTED`, README)
+- Primary users: Agents/developers running manual skill tests (`DOCUMENTED`)
+- Current phase: Fixture / minimal core implemented (`VERIFIED`)
+
+## Technology
+- Language: Python, standard library only (`dataclasses`) (`VERIFIED`)
+- Runtime: Python 3.10+ required by README (`DOCUMENTED`); uses `list[Task]` generics, which need 3.9+ (`VERIFIED`). Tested here on 3.15.2.
+- Package manager / dependencies: none — no manifest present (`VERIFIED`)
+- Data stores / external services: none; storage is in-memory only (`VERIFIED`)
+
+## Architecture map
+
+| Area | Location | Responsibility |
+|---|---|---|
+| Core domain | `task_tracker.py` | `Task` dataclass (`title`, `completed`) and `TaskTracker` with `add()` and `list_tasks()` |
+| Entry point / CLI | none | Not implemented |
+| Tests | `tests/test_task_tracker.py` | `unittest` cases for add (trim, empty rejection) and list ordering |
+
+## Setup and validation
+- Prerequisites: Python 3.10+
+- Install: none required
+- Run: no runnable entry point; import `TaskTracker` from `task_tracker`
+- Test: `python -m unittest discover -s tests -v` — `VERIFIED` 2026-12-18, 3 tests OK
+- Lint / type check / build: none configured (`VERIFIED`: no config files)
+
+## Project conventions
+- Coding style: type-annotated dataclasses; input normalized (`strip()`) and validated with `ValueError` (`VERIFIED`)
+- Branch / commit conventions: `UNKNOWN` (single branch `main`, one commit)
+- Testing expectations: new behavior gets a `unittest` case in `tests/` (`ASSUMED`)
+- Documentation conventions: use evidence labels from the project-lifecycle-manager skill (`.claude/skills/project-lifecycle-manager/`)
+
+## Current priorities
+1. `UNKNOWN` — no roadmap or owner priorities recorded. Unimplemented items are listed in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Important references
+- Overview: [README.md](README.md)
+- Project status: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- Requirements / architecture / roadmap: none (not warranted at current size)
+--- PROJECT_STATUS.md
+# Project Status
+
+- Last updated: 2026-12-18
+- Overall status: Minimal core working; fixture scope
+- Current phase: Fixture / early implementation
+- Evidence scope: all non-skill repo files (`README.md`, `task_tracker.py`, `tests/`, `.gitignore`), Git metadata, local test run
+
+## Summary
+An in-memory task model with add and list is implemented and unit-tested. Persistence, deletion, task completion, and a CLI do not exist. See [AI_CONTEXT.md](AI_CONTEXT.md) for the project map.
+
+## Work status
+
+| ID | Item | Status | Evidence / location | Notes |
+|---|---|---|---|---|
+| W-001 | `Task` model | COMPLETED | `task_tracker.py` (`VERIFIED`) | `completed` defaults to `False`; that default is not tested |
+| W-002 | Add task (trim + reject empty) | COMPLETED | `TaskTracker.add`; `test_add_trims_title`, `test_add_rejects_empty_title` | |
+| W-003 | List tasks in insertion order | COMPLETED | `TaskTracker.list_tasks`; `test_list_returns_added_tasks` | Returns a shallow copy — the `Task` objects in it are still shared and mutable |
+| W-004 | Mark task complete | NOT_STARTED | No method found (`VERIFIED`) | Field exists, but nothing sets it |
+| W-005 | Delete task | NOT_STARTED | No implementation (`VERIFIED`); README agrees | |
+| W-006 | Persistence | NOT_STARTED | In-memory only (`VERIFIED`); README agrees | |
+| W-007 | Command-line interface | NOT_STARTED | No entry point (`VERIFIED`); README agrees | |
+
+## Validation
+
+| Check | Command | Result | Date | Notes |
+|---|---|---|---|---|
+| Tests | `python -m unittest discover -s tests -v` | PASS (3/3) | 2026-12-18 | Python 3.15.2, Windows 10 |
+| Lint / types | — | NOT_RUN | 2026-12-18 | No tooling configured |
+| CI | — | NOT_RUN | 2026-12-18 | No CI configuration present |
+
+## Blockers and risks
+- No blockers.
+- Priorities for W-004–W-007 are `UNKNOWN`. As a fixture, the gaps may be intentional (README calls the record "intentionally incomplete").
+- No CI, so nothing runs the tests automatically.
+
+## Next actions
+1. Owner: decide which unimplemented items (W-004–W-007) are in scope, or confirm they stay out on purpose.
+2. If any are in scope, add a `ROADMAP.md` with that order.

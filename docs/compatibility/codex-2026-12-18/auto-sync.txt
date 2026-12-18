@@ -1,0 +1,149 @@
+## git status
+## main
+ M AI_CONTEXT.md
+ M README.md
+ M task_tracker.py
+ M tests/test_task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/AI_CONTEXT.md b/AI_CONTEXT.md
+index 283a15e..758adbf 100644
+--- a/AI_CONTEXT.md
++++ b/AI_CONTEXT.md
+@@ -7,8 +7,8 @@ This repository is a small sample task tracker used to evaluate Project Lifecycl
+ ## Stack and map
+ 
+ - Python with standard-library `dataclasses`; no third-party dependencies are listed. (VERIFIED)
+-- `task_tracker.py` defines `Task` and an in-memory `TaskTracker` with `add` and `list_tasks`. (VERIFIED)
+-- `tests/test_task_tracker.py` contains `unittest` coverage for trimming, empty-title rejection, and listing. (VERIFIED)
++- `task_tracker.py` defines `Task` and an in-memory `TaskTracker` with `add`, `complete`, and `list_tasks`. `complete` uses an exact title match, completes and returns the first match, and raises `KeyError` when there is no match. (VERIFIED from source)
++- `tests/test_task_tracker.py` contains `unittest` coverage for title trimming, empty-title rejection, listing, completing a matching task, and the unknown-title error. Duplicate-title completion behavior is not covered. (VERIFIED from source)
+ 
+ ## Setup and validation
+ 
+diff --git a/README.md b/README.md
+index 81f25e4..eaee41d 100644
+--- a/README.md
++++ b/README.md
+@@ -17,6 +17,7 @@ python -m unittest discover -s tests -v
+ ## Current known state
+ 
+ - The task model and in-memory store are implemented.
+-- Unit tests cover adding and listing tasks.
++- Unit tests cover adding and listing tasks, marking a matching task complete, and raising `KeyError` for an unknown title.
++- `TaskTracker.complete(title)` matches titles exactly, completes and returns the first matching task, and raises `KeyError(title)` when no task matches. Duplicate-title behavior is not covered by tests.
+ - Persistence, deletion, and a command-line interface are not implemented.
+ - No dependency installation is required.
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+diff --git a/tests/test_task_tracker.py b/tests/test_task_tracker.py
+index 8e43a61..ca6c9b4 100644
+--- a/tests/test_task_tracker.py
++++ b/tests/test_task_tracker.py
+@@ -20,6 +20,15 @@ class TaskTrackerTests(unittest.TestCase):
+         self.tracker.add("Second")
+         self.assertEqual([task.title for task in self.tracker.list_tasks()], ["First", "Second"])
+ 
++    def test_complete_marks_matching_task(self):
++        self.tracker.add("First")
++        task = self.tracker.complete("First")
++        self.assertTrue(task.completed)
++
++    def test_complete_unknown_title_raises(self):
++        with self.assertRaises(KeyError):
++            self.tracker.complete("Missing")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: Codex
+- Repository: `C:\Projects\plm-compat-test\codex-auto`
+- Branch: `main`
+- Working tree: modified; `task_tracker.py` and `tests/test_task_tracker.py` have uncommitted changes. `HANDOVER.md` is untracked and was updated during this sync.
+
+## Project and objective
+
+- Project purpose: a deliberately small Python task tracker used as a manual Project Lifecycle Manager workflow testing fixture, not a production application. (DOCUMENTED: `README.md`)
+- Current objective: UNKNOWN. No active feature request or roadmap was found in the inspected project files. The visible in-progress code change adds task completion.
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| Task model and in-memory task collection | COMPLETED | `task_tracker.py` defines `Task` and `TaskTracker`; `README.md` documents the model and store. |
+| Add tasks with trimmed, non-empty titles | COMPLETED | Implementation in `TaskTracker.add`; corresponding tests in `tests/test_task_tracker.py`. Tests were not run for this handoff. |
+| List tasks | COMPLETED | `TaskTracker.list_tasks` returns a shallow copy; test asserts insertion order. Tests were not run for this handoff. |
+| Mark a task complete | NEEDS_REVIEW | Uncommitted implementation and tests cover completing a matching task and raising `KeyError` for an unknown title. The implementation chooses the first exact match; duplicate-title behavior is not tested and the source comment still says it is undecided. Tests were not run during this sync. |
+| Persistence, deletion, command-line interface | NOT_STARTED | Documented as not implemented in `README.md`; not independently explored beyond the small source tree. |
+
+## Changes in progress
+
+- Files / modules: `task_tracker.py` and `tests/test_task_tracker.py`.
+- What changed: the working-tree diff adds `TaskTracker.complete(title)` and tests for a matching task and a missing title. The method compares titles exactly, marks and returns the first match, and raises `KeyError(title)` if none is found.
+- What remains: decide and document the expected behavior when titles are duplicated; consider whether completion should normalize whitespace; add focused duplicate-title and repeat-completion tests if those behaviors are required. These are recommended next steps, not completed work.
+- Preserve this existing uncommitted implementation when continuing. Do not assume it is committed or pushed.
+
+## Recent repository history
+
+- `cc57cf1` (`HEAD -> main`): `docs: init (test run)`; adds `AI_CONTEXT.md`.
+- `bb9804b`: `fixture @ 9c9d4b3 + skill`.
+- Current working-tree diff inspected during sync: `task_tracker.py` adds the completion method and `tests/test_task_tracker.py` adds two completion tests. Project records were synced to these changes.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | NOT_RUN | Listed in `README.md` as the test command. Not executed while preparing this handover. |
+
+## Known issues, blockers, and risks
+
+- The completion method's duplicate-title behavior is explicitly undecided in its TODO comment. Current behavior is first exact match; verify whether that is intended.
+- Tests exercise a matching title and an unknown title, but do not cover duplicate titles or repeat completion.
+- No blocker was identified from the inspected files. Current feature priorities beyond the visible completion change remain UNKNOWN.
+- The repository status command emitted warnings that Git could not read the user-level ignore file at `C:\Users\Deltamas\.config\git\ignore`; Git still reported branch and worktree status.
+
+## Decisions and constraints
+
+- `README.md` documents Python 3.10+ and no dependency installation. No dependency manifest was present at the repository root when inspected.
+- `AI_CONTEXT.md` records the standard-library/dependency-free direction and `unittest` convention as project context.
+- Do not overwrite unrelated changes; the existing `task_tracker.py` modification predates this handoff.
+- No environment variable requirements were found in the inspected project files. This is not a full environment audit.
+
+## Environment and setup
+
+- Prerequisites: Python 3.10 or newer (DOCUMENTED in `README.md`).
+- Setup commands: no installation command documented; run from the repository root.
+- Test command: `python -m unittest discover -s tests -v` (DOCUMENTED; not verified in this handoff).
+- Required environment variable names: none found in inspected files; UNKNOWN beyond those files.
+
+## Recommended next action
+
+1. Continue from the existing `TaskTracker.complete` change. Resolve duplicate-title and whitespace expectations, add focused `unittest` coverage, then run the README test command if validation is requested and safe in the incoming task.
+2. Review `git diff -- task_tracker.py` and `git status --short` before editing so the existing work remains intact.
+
+## Approval required
+
+- No approval is needed for read-only review or ordinary in-workspace code/documentation edits. Ask before any external, destructive, production, or Git-history-changing action.
