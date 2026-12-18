@@ -1,0 +1,32 @@
+# Known Issues and Technical Debt
+
+- Last audited: 2026-12-18
+- Scope: All tracked files on `test/chatgpt-write-access` (fresh clone at `e637458`), GitHub PR/CI metadata, and local re-runs of both automated checks.
+- No confirmed application runtime bug was identified; the repository is primarily a skill/documentation package.
+
+## Open items
+
+| ID | Severity | Status | Issue | Evidence / impact | Recommended action |
+|---|---|---|---|---|---|
+| KI-001 | Medium | OPEN | Cross-agent behavioral compatibility is not verified | No manual evaluation records found for Codex, Claude Code, or Antigravity | Run all five workflows in each host and record results |
+| KI-002 | Low | OPEN | Validator uses lightweight parsing | `scripts/validate_skill.py` uses simple frontmatter line parsing and a Markdown-link regex | Evaluate official validator and parser edge cases |
+| KI-003 | Medium | OPEN | PR description contains stale validation statement | PR #1 body says automated tests and skill validation have not yet run, while latest CI run passed | Update PR description after review |
+| KI-004 | Low | OPEN | The owner's own local working tree has not been inspected | The 2026-12-18 audits used the GitHub API and a fresh clone (clean); uncommitted changes on the owner's machine, if any, are UNKNOWN | Run `git status` in the owner's checkout before applying this package |
+| KI-005 | Low | OPEN | CI toolchain versions are broad | Workflow uses Python `3.x`, `actions/checkout@v4`, `actions/setup-python@v5` | Decide and document a supported Python range; consider action SHA pinning |
+| KI-006 | Low | OPEN | Duplicate and fix-up commits on the PR branch | `git log`: "test: add sample project for lifecycle evaluation" appears 3 times (31d2364, 84f8bda, 5583d7f) and "fix: correct quote trimming in skill validator" twice (e36587c, e0786e9); CI run `50277570196` on e0786e9 failed before 45f58a8 fixed it | Owner decides merge strategy for PR #1 (squash merge keeps `main` clean). Do not rewrite branch history without approval |
+| KI-007 | Low | RESOLVED (this branch) | No `.gitignore`; running the fixture tests creates untracked `__pycache__/` folders | Observed locally after `python -m unittest` | `.gitignore` added |
+| KI-008 | Medium | OPEN | All implementation lives on branch `test/chatgpt-write-access`; `main` has only `README.md` and `LICENSE` | `git ls-tree main`; PR #1 open | Owner reviews and merges PR #1 (or a successor); the branch name suggests it began as a write-access test |
+| KI-009 | Low | OPEN | Validator edge cases | `validate_skill.py` splits on the first two `---` strings (a `---` inside a frontmatter value would break parsing), ignores nested YAML (e.g. `metadata.version`), and validates only the hard-coded `project-lifecycle-manager` directory | Fold into R-007; add negative test cases before changing the parser |
+| KI-010 | Low | OPEN | Context-file naming drift | `SKILL.md` and `project-init.md` recommend `AI_CONTEXT.md`, while this repository (and most hosts) use `AGENTS.md` | REQUIRES CONFIRMATION: decide whether `init` should prefer `AGENTS.md` and treat `AI_CONTEXT.md` as optional |
+| KI-011 | Low | OPEN | Install guidance differs between the owner's two skill repositories | `agent-architect/README.md` told Codex users to use `~/.codex/skills/`; this repo (and OpenAI's current "Build skills" page, checked 2026-12-18) list `.agents/skills/` and `~/.agents/skills/` | Fixed in the agent-architect handover branch; keep both READMEs aligned |
+
+
+## Not found / not confirmed
+
+- No database or migration layer.
+- No application API or backend.
+- No production deployment configuration.
+- No environment-variable template or secret values in the inspected tree.
+- No confirmed runtime defects in the sample fixture; its three unit tests passed in CI.
+
+Absence from the inspected repository is not proof that no external operational dependency exists. External integrations beyond the tracked files remain `UNKNOWN`.
