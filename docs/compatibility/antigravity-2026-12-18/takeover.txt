@@ -1,0 +1,86 @@
+## git status
+## main
+ M task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: Antigravity agent (via `project-lifecycle-manager` handoff workflow)
+- Repository: `~/plm-test/antigravity` (no Git remote configured; nothing pushed)
+- Branch: `main` (`HEAD` at `f85e7ee docs: init (test run)`)
+- Working tree: DIRTY (`M task_tracker.py`, uncommitted)
+
+## Project and objective
+- Project purpose: Minimal in-memory Python task tracker fixture used to evaluate Project Lifecycle Manager workflows (`VERIFIED` from [README.md](README.md)).
+- Current objective: Implementing task completion via `TaskTracker.complete(title: str) -> Task` in [task_tracker.py](task_tracker.py) (`IN_PROGRESS`, uncommitted).
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| `Task` model & `TaskTracker.add` / `list_tasks` | COMPLETED | [task_tracker.py](task_tracker.py), 3/3 `unittest` cases pass (`VERIFIED`) |
+| `TaskTracker.complete(title: str)` | IN_PROGRESS | Uncommitted WIP in [task_tracker.py](task_tracker.py); untested (`VERIFIED` from `git diff` and [tests/test_task_tracker.py](tests/test_task_tracker.py)) |
+| Persistence, deletion, CLI | NOT_STARTED | Listed as not implemented in [README.md](README.md); absent in code (`VERIFIED`) |
+
+## Changes in progress
+- Files / modules: [task_tracker.py](task_tracker.py) (uncommitted modification; not committed or pushed).
+- What changed: Added `TaskTracker.complete(self, title: str) -> Task`, which iterates `self.tasks`, sets `task.completed = True` on the first task with `task.title == title` and returns it, or raises `KeyError(title)` if not found. Includes inline comment `# WIP: no tests yet; behaviour for duplicate titles undecided`.
+- What remains:
+  1. Decide expected behavior when duplicate task titles exist (`UNKNOWN` — currently undecided per inline comment; code only completes the first match).
+  2. Decide whether `complete()` should normalize/strip `title` (like `add()` does) or require exact match (`UNKNOWN`).
+  3. Add unit tests for `complete()` in [tests/test_task_tracker.py](tests/test_task_tracker.py) and re-run `unittest`.
+  4. Sync [PROJECT_STATUS.md](PROJECT_STATUS.md) / [AI_CONTEXT.md](AI_CONTEXT.md) after tests and decisions are finalized.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | PASSED (3/3) | Verified on 2026-12-18 (Python 3.15.2). Covers `add` and `list_tasks` only; `complete()` is **untested**. |
+| Lint / type check | NOT_RUN | No linter or type-checker configured (`UNKNOWN`). |
+
+## Known issues, blockers, and risks
+- `TaskTracker.complete()` has zero test coverage (`VERIFIED`).
+- Duplicate-title behavior in `complete()` is explicitly undecided (`UNKNOWN`).
+- Working tree is dirty in `task_tracker.py`; do not discard or overwrite uncommitted changes.
+- No remote repository or CI checks configured (`VERIFIED`).
+
+## Decisions and constraints
+- Python standard library only (`dataclasses`, `unittest`); Python 3.10+ required (`DOCUMENTED` in [README.md](README.md); `VERIFIED` on Python 3.15.2).
+- Do not commit, push, or rewrite Git history without explicit user authorization.
+- Important files: [README.md](README.md), [AI_CONTEXT.md](AI_CONTEXT.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), [task_tracker.py](task_tracker.py), [tests/test_task_tracker.py](tests/test_task_tracker.py).
+
+## Environment and setup
+- Prerequisites: Python 3.10+ (`DOCUMENTED`; verified on 3.15.2).
+- Setup commands: None required (no third-party dependencies).
+- Validation command: `python -m unittest discover -s tests -v` (`VERIFIED`).
+- Required environment variable names (never values): None (`VERIFIED`).
+
+## Recommended next action
+1. Confirm the desired behavior for duplicate task titles (and whitespace trimming) in `TaskTracker.complete()`, then add unit tests in [tests/test_task_tracker.py](tests/test_task_tracker.py) covering normal completion, missing title (`KeyError`), and the chosen duplicate-title rule.
+
+## Approval required
+- User confirmation on duplicate-title semantics for `TaskTracker.complete()` (`UNKNOWN`).
+- Explicit user approval before committing or pushing any changes.
