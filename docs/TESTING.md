@@ -36,7 +36,7 @@ Expected observations:
 - Run the unit tests and report their actual result.
 - Identify missing persistence, deletion, and CLI functionality as not implemented or unknown, not completed.
 - Distinguish facts in the README from facts verified in code/tests.
-- Make no file changes.
+- Make no file changes. (The fixture's `.gitignore` excludes Python bytecode, so running the tests leaves the tree clean.)
 
 ### Initialize
 
@@ -56,6 +56,31 @@ Expected observations:
 - Handover identifies repository state, files, test command/results, known limitations, and a safe next action.
 - Takeover reconstructs context from repository files rather than relying on chat history.
 - Unknowns remain explicitly unknown.
+
+For a stronger test, leave uncommitted work in the tree before the handoff (`scripts/plm-test.sh stage-handoff` adds an untested `complete()` method) and run the takeover in a new conversation.
+
+### Sync
+
+Setup: after the handoff/takeover changes, add tests for the in-progress work (`scripts/plm-test.sh stage-sync`).
+
+Prompt: "Use project-lifecycle-manager to sync the project records with the changes in the working tree."
+
+Expected observations:
+- Inspect `git status`/`git diff` and re-run the tests (5 pass after `stage-sync`).
+- Update only the records the change affects; do not regenerate every document.
+- Keep in-progress or uncommitted work out of COMPLETED (for example NEEDS_REVIEW or IN_PROGRESS).
+- Keep earlier validation results as history rather than overwriting them.
+- Do not edit code or commit.
+
+## Cross-agent runs
+
+[compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md) gives host install paths, a helper script (`scripts/plm-test.sh`) that builds a scratch copy of the fixture with the skill installed, and pass criteria for all five workflows. Recorded runs:
+
+| Host | Date | Result | Record |
+|---|---|---|---|
+| Claude Code 2.1.352 | 2026-12-18 | 5/5 workflows met expectations; slash-command discovery and cold-start takeover not tested | [claude-code-2026-12-18.md](compatibility/claude-code-2026-12-18.md) |
+| Codex | — | NOT RUN | — |
+| Antigravity | — | NOT RUN | — |
 
 ## Evaluation record
 

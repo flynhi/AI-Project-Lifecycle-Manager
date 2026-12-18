@@ -30,7 +30,7 @@ Copy `skills/project-lifecycle-manager/` into the skill directory supported by y
 - [Roadmap](docs/ROADMAP.md)
 - [Handover](docs/HANDOVER.md)
 - [Setup and Development](docs/SETUP.md)
-- [Testing](docs/TESTING.md)
+- [Testing](docs/TESTING.md) and [cross-agent run guide](docs/compatibility/RUN_GUIDE.md)
 - [Known Issues](docs/KNOWN_ISSUES.md)
 - [Decisions](docs/DECISIONS.md)
 - [API](docs/API.md) and [Database](docs/DATABASE.md) (both explain why these are not applicable to the current skill package)

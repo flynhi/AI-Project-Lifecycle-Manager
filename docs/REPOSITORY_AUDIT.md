@@ -1,5 +1,7 @@
 # Repository Audit Record
 
+> Snapshot taken before PR #1 was merged. For the current state see [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
 - Audit date: 2026-12-18
 - Repository: `flynhi/AI-Project-Lifecycle-Manager`
 - Branch: `test/chatgpt-write-access`

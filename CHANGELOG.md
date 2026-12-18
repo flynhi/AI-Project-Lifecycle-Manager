@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Record the first cross-agent test run (Claude Code, 5 workflows) in `docs/compatibility/`.
+- Add a cross-agent run guide and `scripts/plm-test.sh` helper for Codex, Antigravity and Claude Code.
+- Add a sync scenario to `docs/TESTING.md`.
+- Correct Antigravity global skill paths: the IDE reads `~/.gemini/config/skills/`, not `~/.agents/skills/`.
+- Add `.gitignore` to the sample project so test runs leave standalone copies clean.
+- Update status, handover, roadmap and known issues after PR #1 was squash-merged to `main`.
+
+### Handover package (merged via PR #2 into PR #1)
+
+
 - Add a full project requirements and technical handover documentation set.
 - Add repository-level `AGENTS.md` instructions.
 - Record current project status, roadmap, known issues, decisions, setup, and handover.
@@ -13,7 +23,7 @@ All notable changes to this project are documented here.
 - Add `.gitignore` for Python bytecode caches and local environment files.
 - Document the companion `agent-architect` repository in the handover.
 
-### Foundation (PR #1, not yet released or tagged)
+### Foundation (PR #1, merged to `main` 2026-12-18; not yet released or tagged)
 
 - Add the universal project lifecycle skill core.
 - Define init, audit, handoff, takeover, and sync workflows.

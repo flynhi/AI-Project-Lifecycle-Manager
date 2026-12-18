@@ -54,10 +54,10 @@ Do not claim these commands passed unless they were actually run. The latest rec
 ## Do not change without owner approval
 - Skill name or directory (`project-lifecycle-manager`), frontmatter fields, label sets, safety rules.
 - Accepted decisions in `docs/DECISIONS.md`.
-- PR #1 state, branch history, releases, repository visibility.
+- Branch history, releases and tags, repository visibility.
 
 ## Related repository
 `flynhi/agent-architect` holds a separate skill (`work-start`) by the same owner. It is not a dependency of this repository. Do not copy its content here or change it from this repository's tasks.
 
 ## Current priority
-Complete manual behavioral compatibility testing of all five workflows in Codex, Claude Code, and Antigravity. Record agent versions, prompts, results, failures, and evidence in `docs/TESTING.md`. Do not claim cross-agent compatibility until this is done.
+Complete manual behavioral compatibility testing of all five workflows in Codex, Claude Code, and Antigravity using `docs/compatibility/RUN_GUIDE.md`. Record each run in `docs/compatibility/` and list it in `docs/TESTING.md`. Do not claim cross-agent compatibility until this is done.
