@@ -27,7 +27,7 @@ The repository contains the canonical portable skill, five workflow references, 
 | W-007 | Lightweight skill validator | P1 | COMPLETED | 100% | `scripts/validate_skill.py` |
 | W-008 | CI validator and sample unit tests | P1 | COMPLETED | 100% | Workflow run below |
 | W-009 | Manual sample-project workflow evaluation | P1 | IN_PROGRESS | 3 of 3 hosts run | Claude Code [1](compatibility/claude-code-2026-12-18.md), [2](compatibility/claude-code-windows-2026-12-18.md); [Codex](compatibility/codex-2026-12-18.md); [Antigravity](compatibility/antigravity-2026-12-18.md); run guide in [compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md) |
-| W-010 | Codex compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | CLI 0.177.4 (2026-12-18): skill discovered and auto-selected; init/handoff/takeover met; audit partly and sync failed because tests were never run and sync edited code/README ([record](compatibility/codex-2026-12-18.md)) |
+| W-010 | Codex compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | CLI 0.177.4 (2026-12-18): skill discovered and auto-selected; init/handoff/takeover met; audit partly and sync failed because tests were never run and sync edited code/README ([record](compatibility/codex-2026-12-18.md)). Retest with the audit/sync fixes: sync now stays in docs (2/2), but tests ran in only 1 of 4 audit/sync runs ([retest](compatibility/codex-retest-2026-12-18.md)) |
 | W-011 | Claude Code compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | 5/5 workflows met with explicit prefix and with auto-selection, in fresh headless sessions on Windows, including a cold-start takeover ([record](compatibility/claude-code-windows-2026-12-18.md)); interactive `/` menu not checked |
 | W-012 | Antigravity compatibility validation | P0 | NEEDS_REVIEW | UNKNOWN | IDE run 2026-12-18 by the owner: 5/5 met by snapshot evidence with explicit prefix; skill listing, version and no-prefix run not captured ([record](compatibility/antigravity-2026-12-18.md)) |
 | W-013 | Full official Agent Skills format validation | P1 | NOT_STARTED | 0% | Local validator says it does not replace official validator |
@@ -65,7 +65,7 @@ Latest observed CI run on `main`: https://github.com/flynhi/AI-Project-Lifecycle
 ## Next actions
 
 1. Antigravity: confirm the skill in Customizations and record the version (needs the owner; GUI).
-2. Re-run Codex audit and sync to confirm the 2026-12-18 skill fixes (explicit test run in audit and sync; sync edits docs only).
+2. Make the test step in audit and sync unconditional (the docs-only sync fix worked; the conditional test step did not), then re-run Codex audit and sync. See [the retest](compatibility/codex-retest-2026-12-18.md).
 3. Record each run in `docs/compatibility/` and update the table in [TESTING.md](TESTING.md#cross-agent-runs).
 4. Fix skill text only where a recorded run fails.
 5. Run the official Agent Skills validator and record its version/result.
