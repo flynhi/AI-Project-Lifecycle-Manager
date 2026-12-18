@@ -1,0 +1,64 @@
+## git status
+## main
+?? AI_CONTEXT.md
+?? PROJECT_STATUS.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Project Context
+
+## Project
+- **Name:** Sample Task Tracker
+- **Purpose:** Small in-memory task tracker used to evaluate Project Lifecycle Manager workflows (documented in [README.md](README.md)).
+- **Users:** Manual agent-testing fixture; no production users are specified.
+- **Phase:** Minimal sample implementation.
+
+## Technology and architecture
+- Python 3.10 or newer is required according to the README. The implementation uses only the standard library (`dataclasses`); tests use `unittest`.
+- [task_tracker.py](task_tracker.py) defines `Task` and the in-memory `TaskTracker`.
+- [tests/test_task_tracker.py](tests/test_task_tracker.py) covers title trimming, empty-title rejection, and listing tasks.
+- No persistence, external services, or command-line interface are present in the inspected files.
+
+## Setup and validation
+- Install: No dependency installation is required (README).
+- Test: `python -m unittest discover -s tests -v` (documented in README; not run during initialization).
+- Runtime requirement and test command are documented, not independently verified here.
+
+## Conventions and priorities
+- Keep the sample dependency-free and use `unittest` for tests (observed in the repository).
+- No product priorities are specified. Persistence, deletion, and a CLI are documented as unimplemented; whether to add them is **UNKNOWN**.
+
+## References
+- [README.md](README.md) — purpose, setup, and known scope.
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) — implementation status and validation record.
+--- PROJECT_STATUS.md
+# Project Status
+
+- Last updated: 2026-12-18
+- Overall status: Minimal sample implementation present
+- Evidence scope: README, `task_tracker.py`, and `tests/test_task_tracker.py` inspected; tests were not run.
+
+## Summary
+
+The repository contains an in-memory task model and tracker with add/list behavior. Unit tests cover title trimming, empty-title rejection, and listing. The README identifies persistence, deletion, and a command-line interface as unimplemented.
+
+## Work status
+
+| Item | Status | Evidence |
+|---|---|---|
+| Add tasks with normalized, non-empty titles | COMPLETED | `task_tracker.py`; covered by `tests/test_task_tracker.py` |
+| List stored tasks | COMPLETED | `task_tracker.py`; covered by `tests/test_task_tracker.py` |
+| Persistence, deletion, and command-line interface | NOT_STARTED | README; absent from inspected implementation |
+
+## Validation
+
+| Check | Command | Result | Notes |
+|---|---|---|---|
+| Unit tests | `python -m unittest discover -s tests -v` | NOT_RUN | Command is documented in README; not run during documentation initialization. |
+
+## Blockers and next actions
+
+- No blockers identified in the inspected files.
+- No future feature priorities are specified; confirm desired scope before expanding the sample.

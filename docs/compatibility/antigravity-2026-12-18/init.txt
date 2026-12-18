@@ -1,0 +1,90 @@
+## git status
+## main
+?? AI_CONTEXT.md
+?? PROJECT_STATUS.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Project Context
+
+> Keep this file concise and current. Link to detailed docs rather than duplicating them.
+
+## Project
+- Name: Sample Task Tracker (`VERIFIED` from `README.md`)
+- Purpose: Minimal in-memory Python task tracker fixture used to evaluate Project Lifecycle Manager workflows (`VERIFIED` from `README.md`, `task_tracker.py`).
+- Primary users: Agents/evaluators running manual compatibility tests (`VERIFIED` from `README.md`); end-user product audience: `UNKNOWN` (not a production application).
+- Current phase: Initial baseline / skill evaluation fixture (`VERIFIED`).
+
+## Technology
+- Languages and frameworks: Python standard library only (`dataclasses`, `unittest`) (`VERIFIED`).
+- Runtime and package manager: Python 3.10+ required (`DOCUMENTED` in `README.md`); verified on Python 3.15.2 (`VERIFIED`). Package manager: none required (`VERIFIED` from `README.md` / absence of manifest).
+- Main dependencies: None (`VERIFIED`).
+- Data stores / external services: In-memory `list[Task]` only; no external data stores or services (`VERIFIED` from `task_tracker.py`).
+
+## Architecture map
+
+| Area | Location | Responsibility |
+|---|---|---|
+| Application entry point | `UNKNOWN` (no CLI or `__main__` entrypoint implemented) | `UNKNOWN` |
+| Core domain | [task_tracker.py](task_tracker.py) | `Task` dataclass (`title`, `completed`) and `TaskTracker` (`add`, `list_tasks`) |
+| API / interface | `UNKNOWN` (Python module API only; no CLI/HTTP interface) | `TaskTracker.add`, `TaskTracker.list_tasks` |
+| Tests | [tests/test_task_tracker.py](tests/test_task_tracker.py) | `unittest` suite (`TaskTrackerTests`) |
+
+## Setup and validation
+- Prerequisites: Python 3.10 or newer (`DOCUMENTED` in `README.md`; verified on Python 3.15.2).
+- Install: None required (`VERIFIED`).
+- Run: `UNKNOWN` (library module only; no CLI entrypoint).
+- Test (`VERIFIED`): `python -m unittest discover -s tests -v` (3 tests passed on 2026-12-18).
+- Lint / type check / build: `UNKNOWN` (no linter, type checker, CI, or build configuration present).
+
+## Project conventions
+- Coding style: Standard Python dataclasses and type hints (`VERIFIED` in `task_tracker.py`). Formal style guide: `UNKNOWN`.
+- Branch / commit conventions: `main` branch; commit history has only initial fixture commit (`VERIFIED`). Formal conventions: `UNKNOWN`.
+- Testing expectations: `unittest` tests under `tests/` (`VERIFIED`). Coverage/CI policy: `UNKNOWN`.
+- Documentation conventions: `README.md`, `AI_CONTEXT.md`, and `PROJECT_STATUS.md` using evidence/status labels (`VERIFIED`).
+
+## Current priorities
+1. Maintain accurate repository records across lifecycle workflows (`VERIFIED` from `README.md`).
+2. `UNKNOWN` whether persistence, task completion, deletion, or CLI features are planned for implementation.
+
+## Important references
+- Overview & setup: [README.md](README.md)
+- Project status: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- Requirements / Roadmap / Handover: Not created (`UNKNOWN` if needed; omit unless scope grows).
+--- PROJECT_STATUS.md
+# Project Status
+
+- Last updated: 2026-12-18
+- Overall status: IN_PROGRESS
+- Current phase: Initial baseline (skill evaluation fixture)
+- Evidence scope: Full inspection of `README.md`, `task_tracker.py`, `tests/test_task_tracker.py`, `.gitignore`, and Git state on branch `main` (`0ef2f1a`), plus `unittest` execution.
+
+## Summary
+Minimal in-memory task tracker implemented in [task_tracker.py](task_tracker.py) with `Task` and `TaskTracker` (`add`, `list_tasks`). All 3 existing unit tests pass (`VERIFIED`). `Task.completed` exists as a `bool = False` field, but no method sets or toggles it yet (`VERIFIED`). Persistence, deletion, and CLI functionality remain unimplemented as documented in [README.md](README.md).
+
+## Work status
+
+| ID | Item | Status | Evidence / location | Notes |
+|---|---|---|---|---|
+| W-001 | `Task` data model (`title`, `completed`) | COMPLETED | [task_tracker.py](task_tracker.py) | `completed` defaults to `False`; nothing currently mutates it |
+| W-002 | In-memory `TaskTracker.add` and `list_tasks` | COMPLETED | [task_tracker.py](task_tracker.py), [tests/test_task_tracker.py](tests/test_task_tracker.py) | Verified by 3 passing `unittest` cases |
+| W-003 | Task completion workflow | NOT_STARTED | [task_tracker.py](task_tracker.py) | `Task.completed` field exists, no completion method implemented |
+| W-004 | Persistence layer | NOT_STARTED | [README.md](README.md) | Explicitly listed as not implemented |
+| W-005 | Task deletion | NOT_STARTED | [README.md](README.md) | Explicitly listed as not implemented |
+| W-006 | Command-line interface (CLI) | NOT_STARTED | [README.md](README.md) | Explicitly listed as not implemented |
+
+## Validation
+
+| Check | Command | Result | Date | Notes |
+|---|---|---|---|---|
+| Unit tests | `python -m unittest discover -s tests -v` | PASSED (3/3) | 2026-12-18 | Python 3.15.2; covers `add` trimming/validation and `list_tasks` |
+| Lint / type check | `UNKNOWN` | NOT_RUN | 2026-12-18 | No linter or type-checker configured in repository |
+
+## Blockers and risks
+- `UNKNOWN` target specification for persistence format, CLI design, deletion semantics, and duplicate-title handling.
+- No CI workflow or static analysis configured (`VERIFIED`).
+
+## Next actions
+1. Clarify which unimplemented capabilities (completion, deletion, persistence, CLI) are in scope before writing code (`PROPOSED`).

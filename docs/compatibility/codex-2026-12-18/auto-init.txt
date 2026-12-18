@@ -1,0 +1,30 @@
+## git status
+## main
+?? AI_CONTEXT.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Context
+
+## Purpose
+
+This repository is a small sample task tracker used to evaluate Project Lifecycle Manager workflows. The README describes it as a manual testing fixture, not a production application. (DOCUMENTED)
+
+## Stack and map
+
+- Python with standard-library `dataclasses`; no third-party dependencies are listed. (VERIFIED)
+- `task_tracker.py` defines `Task` and an in-memory `TaskTracker` with `add` and `list_tasks`. (VERIFIED)
+- `tests/test_task_tracker.py` contains `unittest` coverage for trimming, empty-title rejection, and listing. (VERIFIED)
+
+## Setup and validation
+
+- The README specifies Python 3.10+ and no dependency installation. (DOCUMENTED)
+- Validation command: `python -m unittest discover -s tests -v` (DOCUMENTED; not run during initialization).
+
+## Conventions and status
+
+- Keep the implementation dependency-free and use `unittest` for tests, consistent with the current project. (VERIFIED)
+- The README says persistence, deletion, and a command-line interface are not implemented. (DOCUMENTED)
+- Current priorities beyond this sample's existing scope: UNKNOWN.

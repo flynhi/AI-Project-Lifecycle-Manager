@@ -1,0 +1,95 @@
+## git status
+## main
+ M task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: Codex
+- Repository: `C:\Projects\plm-compat-test\codex-r2`
+- Branch: `main`
+- Working tree: modified; `task_tracker.py` has an uncommitted change. No other changes were reported.
+
+## Project and objective
+
+- Project purpose: a deliberately small, dependency-free Python task tracker used as a Project Lifecycle Manager evaluation fixture, not a production application. **DOCUMENTED** in `README.md`.
+- Current objective: **UNKNOWN**. No active product objective or feature request appears in the inspected project records. The working tree contains an in-progress `TaskTracker.complete(title)` addition; whether this is the intended next objective needs confirmation from its author.
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| Task model and in-memory add/list operations | COMPLETED | **VERIFIED** in `task_tracker.py`; corresponding tests exist in `tests/test_task_tracker.py`. This handover did not run them. |
+| Marking a task complete by title | IN_PROGRESS | **VERIFIED** as an uncommitted addition in `task_tracker.py`; method returns the first matching task and raises `KeyError` when no exact title matches. The code comment says there are no tests yet and duplicate-title behavior is undecided. |
+| Persistence, deletion, and CLI | NOT_STARTED | **DOCUMENTED** in `README.md`; not present in inspected implementation. |
+
+## Changes in progress
+
+- File: `task_tracker.py`.
+- The working-tree diff adds `TaskTracker.complete(title)`: it loops in insertion order, marks the first task whose title equals the argument, returns that task, and raises `KeyError(title)` if none matches.
+- The method is currently untested by the checked-in test file. Duplicate titles are accepted by `add`; the new method's first-match behavior is observable but not established as an intended design decision.
+- Preserve this uncommitted change. Do not assume it is complete or commit-ready.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | NOT_RUN | Documented in `README.md`; not run during handover preparation. |
+
+## Known issues, blockers, and risks
+
+- The new `complete()` method has no test coverage in the current test file. **VERIFIED** by inspection of `tests/test_task_tracker.py`.
+- Duplicate-title semantics and whether title matching should normalize whitespace are unresolved. **VERIFIED**: `add()` strips titles while `complete()` compares the supplied string exactly; the new method comment calls duplicate handling undecided.
+- No other blocker was identified in the inspected files. Broader runtime behavior has not been tested.
+
+## Decisions and constraints
+
+- Keep the fixture small and dependency-free. **DOCUMENTED** in `README.md` and **VERIFIED** against the inspected repository files.
+- Do not overwrite or discard the existing user change in `task_tracker.py`.
+- No secrets or required environment variables were found in the inspected project files.
+
+## Environment and setup
+
+- Prerequisite: Python 3.10 or newer, per `README.md` (**DOCUMENTED**, not verified against an installed runtime).
+- No dependency installation is required (**DOCUMENTED**).
+- From the repository root, run `python -m unittest discover -s tests -v` to execute the current unit suite. This command is documented but was not run for this handover.
+- Required environment variable names: none identified.
+
+## Repository evidence
+
+- Recent commits: `5e86048 docs: init (test run)` and `bef57ca fixture @ 0148e1a + skill` (**VERIFIED** by `git log -5 --oneline --decorate`; the commit subject is not independent evidence of which checks passed).
+- Current branch: `main`; the only reported working-tree change is `M task_tracker.py` (**VERIFIED** by Git status).
+- No `AGENTS.md` was found during the repository search. Root documentation inspected: `README.md` and `AI_CONTEXT.md`. Tests inspected: `tests/test_task_tracker.py`.
+
+## Recommended next action
+
+1. Ask the author of the working-tree change to confirm the intended `complete()` behavior, especially duplicate titles and exact versus normalized matching.
+2. Add focused unit coverage for the agreed behavior, then run the documented unittest command.
+3. Update `AI_CONTEXT.md` if `complete()` becomes an accepted part of the project interface, and keep this handover aligned with the resulting Git state.
+
+## Approval required
+
+- No external or irreversible action is required for the next steps. Preserve the existing uncommitted edit while working.

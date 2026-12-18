@@ -1,0 +1,91 @@
+## git status
+## main
+?? AI_CONTEXT.md
+?? PROJECT_STATUS.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Project Context
+
+> Keep this file concise and current. Details live in [README.md](README.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Project
+- Name: Sample Task Tracker — `DOCUMENTED` (README)
+- Purpose: Small Python fixture for manually testing Project Lifecycle Manager agent workflows; not a production app — `DOCUMENTED`
+- Primary users: Developers/agents evaluating the skill — `ASSUMED`
+- Current phase: Fixture / minimal prototype — `DOCUMENTED`
+
+## Technology
+- Language: Python, standard library only (`dataclasses`, `unittest`) — `VERIFIED`
+- Runtime: Python 3.10+ per README — `DOCUMENTED`; tests pass on 3.15.2 — `VERIFIED`
+- Dependencies / package manager: none (no manifest present) — `VERIFIED`
+- Data stores / external services: none; storage is in-memory only — `VERIFIED`
+
+## Architecture map
+
+| Area | Location | Responsibility |
+|---|---|---|
+| Core domain | `task_tracker.py` | `Task` dataclass (`title`, `completed`) and `TaskTracker` with `add()` and `list_tasks()` |
+| Entry point / CLI | none | Not implemented |
+| Tests | `tests/test_task_tracker.py` | 3 `unittest` cases: title trimming, empty-title rejection, list order |
+| Agent skill | `.claude/skills/project-lifecycle-manager/` | The skill under test; not part of the app |
+
+## Setup and validation
+- Install: nothing required — `VERIFIED`
+- Run: no runnable app; import `task_tracker` as a module
+- Test: `python -m unittest discover -s tests -v` — `VERIFIED` (3 passed, 2026-12-18)
+- Lint / type check / build: none configured — `VERIFIED`
+- CI: none — `VERIFIED`
+
+## Project conventions
+- Coding style: type-annotated dataclasses; `ValueError` for invalid input — `VERIFIED` (from source)
+- Branch / commit conventions: `UNKNOWN` (single commit on `main`)
+- Testing: stdlib `unittest`, tests in `tests/` — `VERIFIED`
+- Documentation: evidence labels per the project-lifecycle-manager skill
+
+## Current priorities
+See [PROJECT_STATUS.md](PROJECT_STATUS.md#next-actions). Product priorities are `UNKNOWN`; as a fixture, the incomplete state may be intentional.
+
+## Important references
+- Overview: [README.md](README.md)
+- Status: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- Requirements / roadmap / handover: none yet
+--- PROJECT_STATUS.md
+# Project Status
+
+- Last updated: 2026-12-18
+- Overall status: IN_PROGRESS (minimal fixture)
+- Current phase: Prototype / test fixture — `DOCUMENTED`
+- Evidence scope: `task_tracker.py`, `tests/test_task_tracker.py`, `README.md`, `.gitignore`, git metadata (branch `main`, commit `9912dd1`)
+
+## Summary
+In-memory task add/list is implemented and covered by 3 passing unit tests. Persistence, deletion, completion, and a CLI do not exist. The README says this incompleteness is intentional for skill testing.
+
+## Work status
+
+| ID | Item | Status | Evidence / location | Notes |
+|---|---|---|---|---|
+| W-001 | `Task` model | COMPLETED | `task_tracker.py:6` | Fields: `title`, `completed` |
+| W-002 | Add task (trim, reject empty) | COMPLETED | `task_tracker.py:16`; tests `test_add_*` | |
+| W-003 | List tasks | COMPLETED | `task_tracker.py:24`; `test_list_returns_added_tasks` | Returns a shallow copy, so callers can still change `Task` objects |
+| W-004 | Mark task complete | NOT_STARTED | `completed` field exists; no method sets it | Not mentioned in the README |
+| W-005 | Delete task | NOT_STARTED | No code | README: not implemented |
+| W-006 | Persistence | NOT_STARTED | No code | README: not implemented |
+| W-007 | Command-line interface | NOT_STARTED | No entry point | README: not implemented |
+
+## Validation
+
+| Check | Command | Result | Date | Notes |
+|---|---|---|---|---|
+| Unit tests | `python -m unittest discover -s tests -v` | PASS (3/3) | 2026-12-18 | Python 3.15.2 |
+| Lint / types / CI | — | NOT_CONFIGURED | 2026-12-18 | |
+
+## Blockers and risks
+- Product scope is `UNKNOWN`: it is unclear whether W-004 to W-007 should ever be built, or whether they stay missing on purpose as part of the fixture.
+- Python 3.10 minimum is `DOCUMENTED` but not tested; only 3.15.2 was run.
+
+## Next actions
+1. Confirm with the owner whether the missing features are in scope.
+2. If they are in scope: add complete/delete with tests first, then decide on the persistence format and CLI.

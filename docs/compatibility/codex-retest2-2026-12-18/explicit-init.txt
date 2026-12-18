@@ -1,0 +1,56 @@
+## git status
+## main
+ M README.md
+?? AI_CONTEXT.md
+
+## git diff
+diff --git a/README.md b/README.md
+index 81f25e4..b8fcc3e 100644
+--- a/README.md
++++ b/README.md
+@@ -20,3 +20,7 @@ python -m unittest discover -s tests -v
+ - Unit tests cover adding and listing tasks.
+ - Persistence, deletion, and a command-line interface are not implemented.
+ - No dependency installation is required.
++
++## Project documentation
++
++- [AI project context](AI_CONTEXT.md) — architecture map, setup, validation, and known conventions.
+
+## untracked
+--- AI_CONTEXT.md
+# AI Project Context
+
+## Project
+- **Name:** Sample Task Tracker
+- **Purpose:** Small Python fixture for manual Project Lifecycle Manager workflow evaluation. **DOCUMENTED** in [README.md](README.md).
+- **Primary users:** Workflow evaluators. **DOCUMENTED** by the fixture purpose.
+- **Current phase:** Minimal in-memory implementation. **VERIFIED** in `task_tracker.py`.
+
+## Technology
+- **Language/runtime:** Python; README requires Python 3.10 or newer. **DOCUMENTED**.
+- **Dependencies:** None required according to README. No dependency manifest is present. **DOCUMENTED / VERIFIED**.
+- **Data store / services:** In-memory only; no external services found. **VERIFIED** in the inspected source.
+
+## Architecture map
+
+| Area | Location | Responsibility |
+|---|---|---|
+| Core model and store | `task_tracker.py` | `Task` dataclass and in-memory `TaskTracker` |
+| Tests | `tests/test_task_tracker.py` | Unit coverage for adding and listing tasks |
+| Project overview | `README.md` | Purpose, setup, and known limitations |
+
+## Setup and validation
+- No installation step is documented or needed for the standard library implementation. **DOCUMENTED**.
+- Test command: `python -m unittest discover -s tests -v`. **DOCUMENTED; NOT RUN in this initialization.**
+- No CLI, build, lint, or type-check command is documented. **UNKNOWN**.
+
+## Conventions
+- Source uses dataclasses, type annotations, and `unittest`. **VERIFIED**.
+- Branch, commit, lint, and formatting conventions are **UNKNOWN**.
+
+## Current priorities
+- No active implementation priorities are recorded. **UNKNOWN**.
+
+## Scope boundaries
+- Persistence, deletion, and a command-line interface are not implemented. **DOCUMENTED** in README.

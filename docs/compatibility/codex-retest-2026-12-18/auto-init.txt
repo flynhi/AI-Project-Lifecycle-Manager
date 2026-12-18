@@ -1,0 +1,66 @@
+## git status
+## main
+?? AI_CONTEXT.md
+?? PROJECT_STATUS.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Project Context
+
+## Project
+- **Name:** Sample Task Tracker
+- **Purpose:** Small Python task tracker and Project Lifecycle Manager workflow fixture. (DOCUMENTED: [README.md](README.md))
+- **Audience:** Manual agent/workflow evaluators. (DOCUMENTED: [README.md](README.md))
+- **Phase:** Sample implementation; no production deployment is described.
+
+## Technology and layout
+- **Language/runtime:** Python; README requires Python 3.10 or newer. (DOCUMENTED)
+- **Dependencies/data:** No third-party install is required; tasks live in memory. (DOCUMENTED / VERIFIED in `task_tracker.py`)
+
+| Area | Location | Responsibility |
+|---|---|---|
+| Core model and store | `task_tracker.py` | `Task` dataclass and in-memory `TaskTracker` |
+| Tests | `tests/test_task_tracker.py` | Unit tests for title validation, trimming, and listing |
+
+## Setup and validation
+- **Test:** `python -m unittest discover -s tests -v` (DOCUMENTED in README; not run during initialization).
+- No install, run, lint, type-check, or build command is documented.
+
+## Conventions and current focus
+- Keep this evaluation fixture small; no additional project conventions are documented.
+- Current focus: maintain an accurate project record. Feature priorities beyond the sample scope are UNKNOWN.
+
+## References
+- Project overview and stated limitations: [README.md](README.md)
+- Current implementation status: [PROJECT_STATUS.md](PROJECT_STATUS.md)
+--- PROJECT_STATUS.md
+# Project Status
+
+- **Updated:** 2026-12-18
+- **Overall:** Sample implementation present; not a production application. (DOCUMENTED)
+- **Scope inspected:** README, tracker implementation, unit tests, and Git status.
+
+## Summary
+
+The repository contains a minimal in-memory task tracker. Its basic add/list behavior and title validation have unit tests. Persistence, deletion, and a CLI are explicitly listed as unimplemented in the README.
+
+## Work status
+
+| Item | Status | Evidence |
+|---|---|---|
+| In-memory task model and add/list operations | NEEDS_REVIEW | Implementation and matching tests exist in `task_tracker.py` and `tests/test_task_tracker.py`; test command not run |
+| Persistence, deletion, and CLI | NOT_STARTED | README states these are not implemented; source has no corresponding interfaces |
+| Project lifecycle documentation | COMPLETED | `AI_CONTEXT.md`, this file |
+
+## Validation
+
+| Check | Command | Result |
+|---|---|---|
+| Unit tests | `python -m unittest discover -s tests -v` | NOT_RUN during initialization; command is documented in README |
+
+## Blockers and next actions
+
+- No blockers identified for the documented sample scope.
+- No follow-up feature work is defined; keep these records aligned with future code changes.
