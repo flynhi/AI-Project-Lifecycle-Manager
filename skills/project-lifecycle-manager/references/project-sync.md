@@ -12,7 +12,7 @@ Keep project documentation aligned with implementation after development work.
 4. Update only affected canonical records.
 5. Preserve history and distinguish shipped behavior from planned behavior.
 6. Update requirement status only when implementation and acceptance evidence support it.
-7. Run the project's documented test command against the current working tree when it is read-only and needs no new dependencies or services, and record the command and actual result. If you do not run it, say why. Do not convert unrun checks into passing checks.
+7. Always run the project's documented test command against the current working tree; this step is required, not optional, and does not need to be requested. Skip it only if it would modify tracked files, need network access, or install dependencies, and then say which. Record the exact command and its actual result. Do not convert unrun checks into passing checks.
 8. Check cross-document consistency and links.
 9. Summarize changes and remaining drift.
 

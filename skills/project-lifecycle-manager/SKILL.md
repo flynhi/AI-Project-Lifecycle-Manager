@@ -28,7 +28,7 @@ If the workflow is unclear and the difference materially changes the work, ask o
 3. Read relevant project documentation and configuration before inferring architecture or behavior.
 4. Inspect source code, tests, dependency manifests, build scripts, CI configuration, API definitions, and database migrations as relevant.
 5. Use targeted searches and inspect important files; do not blindly read the entire repository.
-6. Run available, relevant validation commands when safe and practical. Record exactly what ran and its result.
+6. Run available, relevant validation commands when safe and practical; in audit and sync, running the documented test command is required (see those workflows). Record exactly what ran and its result.
 7. Reconcile documentation against implementation evidence. Preserve useful project-specific conventions.
 8. Summarize changes, evidence, unresolved questions, and next actions.
 
