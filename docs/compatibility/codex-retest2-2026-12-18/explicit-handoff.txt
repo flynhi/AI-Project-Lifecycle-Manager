@@ -1,0 +1,96 @@
+## git status
+## main
+ M task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: UNKNOWN
+- Repository: `C:\Projects\plm-compat-test\codex-r3`
+- Branch: `main`
+- Working tree: **Modified** — `task_tracker.py` has pre-existing uncommitted changes; this handover was created as an untracked file. At initial inspection, no untracked files were reported.
+
+## Project and objective
+
+- **Project purpose:** A deliberately small Python task tracker used as a fixture for manual Project Lifecycle Manager workflow evaluation. **DOCUMENTED** in [README.md](README.md).
+- **Current objective:** No objective is explicitly recorded. The uncommitted addition of `TaskTracker.complete()` suggests implementing task completion. **ASSUMED** from the working tree and source comment.
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| In-memory task model and add/list operations | COMPLETED | `Task` and `TaskTracker` in `task_tracker.py`; tests cover adding and listing. |
+| Complete a task by title | IN_PROGRESS | Uncommitted `TaskTracker.complete()` in `task_tracker.py`; no tests cover this method. |
+| Persistence, deletion, and CLI | NOT_STARTED | Listed as unimplemented in `README.md`; absent from inspected implementation. |
+
+## Changes in progress
+
+- **Files / modules:** `task_tracker.py`
+- **What changed:** Added `complete(title)`. It marks and returns the first task whose title exactly matches the input; if no task matches, it raises `KeyError`.
+- **What remains:** Decide and document behavior when multiple tasks have the same title. Add tests for completion, missing titles, and the chosen duplicate-title behavior. Then run the documented unit test command and review the diff.
+- **Git evidence:** `git status --short --branch` showed branch `main` and `M task_tracker.py`. The latest commit is `f9a29fa` (`docs: init (test run)`); the change to `task_tracker.py` is not committed.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `git status --short --branch` | COMPLETED | Confirmed branch and modified file; Git printed a non-blocking warning that the global ignore file under the user profile could not be accessed. |
+| `python -m unittest discover -s tests -v` | NOT_RUN | Documented by `README.md`; not run while preparing this handover. Existing tests cover add/list only. |
+
+## Known issues, blockers, and risks
+
+- Duplicate task titles are allowed by `add()`, while `complete()` selects the first exact match. The intended duplicate behavior is explicitly undecided in the source comment.
+- Completion behavior has no test coverage yet.
+- Git reports it cannot access `C:\Users\Deltamas\.config\git\ignore`; repository status was still returned successfully.
+- No other blockers were identified in the inspected files.
+
+## Decisions and constraints
+
+- The implementation currently uses only Python's standard library and in-memory storage. **VERIFIED** in `task_tracker.py`; no dependency manifest is present.
+- The README documents Python 3.10 or newer and the test command below. **DOCUMENTED**, not independently verified in this handover.
+- No persistence, deletion, or command-line interface is currently implemented. **VERIFIED** in inspected source and documented by the README.
+
+## Environment and setup
+
+- **Prerequisite:** Python 3.10 or newer. **DOCUMENTED** in `README.md`.
+- **Setup:** No dependency installation is documented or needed for the current standard-library implementation.
+- **Tests:** `python -m unittest discover -s tests -v` (documented; not run for this handover).
+- **Environment variables:** None documented; none identified in inspected files.
+
+## Recommended next action
+
+1. Confirm the intended semantics for completing duplicate-title tasks (for example, keep first-match behavior or identify tasks another way).
+2. Add focused unit tests for `complete()` and implement any changes needed to meet that behavior.
+3. Run `python -m unittest discover -s tests -v`, inspect the final diff, and update this handover or `AI_CONTEXT.md` if the project state changes.
+
+## Approval required
+
+- No approval is identified for the local follow-up steps above. Any scope beyond local code and documentation work is **UNKNOWN**.
+
+## Inspection limits
+
+- Inspected the root README, AI context, `.gitignore`, `task_tracker.py`, `tests/test_task_tracker.py`, handoff template, Git status, and recent commit history.
+- Did not inspect runtime behavior by executing tests, inspect Python installation/version, or review the complete Git history.

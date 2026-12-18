@@ -82,6 +82,7 @@ Expected observations:
 | Claude Code 2.1.352 (Windows, headless) | 2026-12-18 | 5/5 met with explicit prefix and with auto-selection; skill discovered; cold-start takeover in a new session | [claude-code-windows-2026-12-18.md](compatibility/claude-code-windows-2026-12-18.md) |
 | Codex CLI 0.177.4 (Windows) | 2026-12-18 | Skill discovered and auto-selected. Init, handoff, takeover met; audit partly; sync failed. Never ran tests; sync edited code and README | [codex-2026-12-18.md](compatibility/codex-2026-12-18.md) |
 | Codex CLI 0.177.4 retest (PR #4 skill) | 2026-12-18 | Sync stays in docs (2/2). Tests ran in 1 of 4 audit/sync runs. No-prefix handoff wrote into PROJECT_STATUS.md instead of HANDOVER.md | [codex-retest-2026-12-18.md](compatibility/codex-retest-2026-12-18.md) |
+| Codex CLI 0.177.4 retest 2 (unconditional test step) | 2026-12-18 | Tests ran in 3 of 4 audit/sync runs; sync stayed in docs (2/2); handoff wrote HANDOVER.md (2/2); one init added a README link | [codex-retest2-2026-12-18.md](compatibility/codex-retest2-2026-12-18.md) |
 | Antigravity IDE (version UNKNOWN) | 2026-12-18 | 5/5 met by snapshot evidence, explicit prefix, run by the owner; skill listing and chat replies not captured | [antigravity-2026-12-18.md](compatibility/antigravity-2026-12-18.md) |
 
 ## Evaluation record
