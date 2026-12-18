@@ -53,7 +53,7 @@ def validate_frontmatter() -> None:
     for line in frontmatter.splitlines():
         match = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$", line)
         if match:
-            fields[match.group(1)] = match.group(2).strip().strip("\\"'")
+            fields[match.group(1)] = match.group(2).strip().strip('"').strip("'")
 
     for key in ("name", "description"):
         if not fields.get(key):
