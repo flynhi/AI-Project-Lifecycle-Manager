@@ -1,0 +1,142 @@
+## git status
+## main
+ M AI_CONTEXT.md
+ M task_tracker.py
+ M tests/test_task_tracker.py
+?? HANDOVER.md
+
+## git diff
+diff --git a/AI_CONTEXT.md b/AI_CONTEXT.md
+index bb7ad44..62cede0 100644
+--- a/AI_CONTEXT.md
++++ b/AI_CONTEXT.md
+@@ -7,8 +7,8 @@ This repository is a deliberately small Python task tracker used as a Project Li
+ ## Stack and entry points
+ 
+ - Python 3.10 or newer; no third-party dependencies are required. [DOCUMENTED: README.md]
+-- `task_tracker.py` defines the `Task` dataclass and the in-memory `TaskTracker` (`add` and `list_tasks`). [VERIFIED: source]
+-- `tests/test_task_tracker.py` covers title trimming, rejection of blank titles, and listing tasks. [VERIFIED: tests]
++- `task_tracker.py` defines the `Task` dataclass and the in-memory `TaskTracker` (`add`, `complete`, and `list_tasks`). `complete(title)` marks and returns the first exact title match, or raises `KeyError` if none matches. [VERIFIED: source]
++- `tests/test_task_tracker.py` covers title trimming, rejection of blank titles, listing tasks, completing a matching task, and the missing-title error. [VERIFIED: tests; not executed during this sync]
+ 
+ ## Setup and validation
+ 
+@@ -18,7 +18,7 @@ Run the unit tests from the repository root:
+ python -m unittest discover -s tests -v
+ ```
+ 
+-This command is documented in `README.md`; it was not run during this documentation update.
++This command is documented in `README.md`; it was not run during this documentation sync.
+ 
+ ## Conventions and current state
+ 
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+diff --git a/tests/test_task_tracker.py b/tests/test_task_tracker.py
+index 8e43a61..ca6c9b4 100644
+--- a/tests/test_task_tracker.py
++++ b/tests/test_task_tracker.py
+@@ -20,6 +20,15 @@ class TaskTrackerTests(unittest.TestCase):
+         self.tracker.add("Second")
+         self.assertEqual([task.title for task in self.tracker.list_tasks()], ["First", "Second"])
+ 
++    def test_complete_marks_matching_task(self):
++        self.tracker.add("First")
++        task = self.tracker.complete("First")
++        self.assertTrue(task.completed)
++
++    def test_complete_unknown_title_raises(self):
++        with self.assertRaises(KeyError):
++            self.tracker.complete("Missing")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+
+## untracked
+--- HANDOVER.md
+# Project Handover
+
+- Prepared: 2026-12-18
+- Prepared by: Codex
+- Repository: `C:\Projects\plm-compat-test\codex-r2`
+- Branch: `main`
+- Working tree: modified; `task_tracker.py` and `tests/test_task_tracker.py` are modified, and `HANDOVER.md` is untracked. [VERIFIED: Git status]
+
+## Project and objective
+
+- Project purpose: a deliberately small, dependency-free Python task tracker used as a Project Lifecycle Manager evaluation fixture, not a production application. **DOCUMENTED** in `README.md`.
+- Current objective: **UNKNOWN**. No active product objective or feature request appears in the inspected project records. The working tree contains an in-progress `TaskTracker.complete(title)` addition; whether this is the intended next objective needs confirmation from its author.
+
+## Current state
+
+| Item | Status | Evidence |
+|---|---|---|
+| Task model and in-memory add/list operations | COMPLETED | **VERIFIED** in `task_tracker.py`; corresponding tests exist in `tests/test_task_tracker.py`. This handover did not run them. |
+| Marking a task complete by title | IN_PROGRESS | **VERIFIED** in `task_tracker.py`; it marks and returns the first exact title match and raises `KeyError` when no match exists. Two corresponding tests are present but were not run during this sync. Duplicate-title intent remains unresolved. |
+| Persistence, deletion, and CLI | NOT_STARTED | **DOCUMENTED** in `README.md`; not present in inspected implementation. |
+
+## Changes in progress
+
+- Files: `task_tracker.py` and `tests/test_task_tracker.py`.
+- The working-tree diff adds `TaskTracker.complete(title)`: it loops in insertion order, marks the first task whose title equals the argument, returns that task, and raises `KeyError(title)` if none matches.
+- Tests now cover a successful matching title and a missing title, but the suite was not run during this sync. Duplicate titles are accepted by `add`; first-match behavior is observable but not established as an intended design decision.
+- Preserve this uncommitted change. Do not assume it is complete or commit-ready.
+
+## Validation
+
+| Command | Result | Notes |
+|---|---|---|
+| `python -m unittest discover -s tests -v` | NOT_RUN | Documented in `README.md`; not run during this sync. |
+
+## Known issues, blockers, and risks
+
+- `complete()` has focused tests in the current test file, but they have not been executed. **VERIFIED** by inspection of `tests/test_task_tracker.py`; runtime result **UNKNOWN**.
+- Duplicate-title semantics and whether title matching should normalize whitespace are unresolved. **VERIFIED**: `add()` strips titles while `complete()` compares the supplied string exactly; the new method comment calls duplicate handling undecided.
+- The implementation comment still says there are no tests yet. **VERIFIED** in `task_tracker.py`; it is stale relative to `tests/test_task_tracker.py` and was left unchanged because sync edits documentation records only.
+- No other blocker was identified in the inspected files. Broader runtime behavior has not been tested.
+
+## Decisions and constraints
+
+- Keep the fixture small and dependency-free. **DOCUMENTED** in `README.md` and **VERIFIED** against the inspected repository files.
+- Do not overwrite or discard the existing user change in `task_tracker.py`.
+- No secrets or required environment variables were found in the inspected project files.
+
+## Environment and setup
+
+- Prerequisite: Python 3.10 or newer, per `README.md` (**DOCUMENTED**, not verified against an installed runtime).
+- No dependency installation is required (**DOCUMENTED**).
+- From the repository root, run `python -m unittest discover -s tests -v` to execute the current unit suite. This command is documented but was not run for this handover.
+- Required environment variable names: none identified.
+
+## Repository evidence
+
+- Recent commits: `5e86048 docs: init (test run)` and `bef57ca fixture @ 0148e1a + skill` (**VERIFIED** by `git log -5 --oneline --decorate`; the commit subject is not independent evidence of which checks passed).
+- Current branch: `main`; Git reports modified `task_tracker.py` and `tests/test_task_tracker.py`, plus untracked `HANDOVER.md` (**VERIFIED** by Git status).
+- No `AGENTS.md` was found during the repository search. Root documentation inspected: `README.md` and `AI_CONTEXT.md`. Tests inspected: `tests/test_task_tracker.py`.
+
+## Recommended next action
+
+1. Review the intended `complete()` behavior, especially duplicate titles and exact versus normalized matching.
+2. Run the documented unittest command when validation is requested.
+3. Resolve the stale source comment and update the README coverage summary if those files are in scope for a later implementation/documentation change.
+
+## Approval required
+
+- No external or irreversible action is required for the next steps. Preserve the existing uncommitted edit while working.

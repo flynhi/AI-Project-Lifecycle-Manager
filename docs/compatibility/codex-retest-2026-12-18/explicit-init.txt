@@ -1,0 +1,37 @@
+## git status
+## main
+?? AI_CONTEXT.md
+
+## git diff
+
+## untracked
+--- AI_CONTEXT.md
+# AI Context
+
+## Purpose
+
+This repository is a deliberately small Python task tracker used as a Project Lifecycle Manager evaluation fixture. It is intended for manual agent testing, not production use. [DOCUMENTED: README.md]
+
+## Stack and entry points
+
+- Python 3.10 or newer; no third-party dependencies are required. [DOCUMENTED: README.md]
+- `task_tracker.py` defines the `Task` dataclass and the in-memory `TaskTracker` (`add` and `list_tasks`). [VERIFIED: source]
+- `tests/test_task_tracker.py` covers title trimming, rejection of blank titles, and listing tasks. [VERIFIED: tests]
+
+## Setup and validation
+
+Run the unit tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+This command is documented in `README.md`; it was not run during this documentation update.
+
+## Conventions and current state
+
+- Keep the sample small and dependency-free; no formatter, linter, or additional conventions are configured. [VERIFIED: repository files]
+- Tasks are stored only in memory. Persistence, deletion, and a CLI are not implemented. [VERIFIED: source; also documented in README.md]
+- Future product priorities are UNKNOWN; no roadmap or feature request is present in the repository.
+
+See [README.md](README.md) for the project overview and known limitations.
