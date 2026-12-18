@@ -10,7 +10,7 @@ A universal, repository-first project management skill for AI coding agents. It 
 | --- | --- |
 | `init` | Establish project context and create only the documentation the project needs. |
 | `audit` | Inspect implementation and records; report verified state, gaps, risks, and recommendations. |
-| `handoff` | Prepare a concise, evidence-based handover for another person or agent. |
+| `handoff` | Prepare a concise, evidence-based handover for another agent or developer. |
 | `takeover` | Reconstruct context and identify the safest next action when entering an existing project. |
 | `sync` | Reconcile documentation and project status with verified repository changes. |
 
@@ -19,6 +19,21 @@ Invoke the skill using your agent's supported skill mechanism. If slash commands
 ## Install
 
 Copy `skills/project-lifecycle-manager/` into the skill directory supported by your coding agent. See [Installation](docs/INSTALLATION.md) for documented paths and invocation examples, and [Commands](docs/COMMANDS.md) for workflow usage.
+
+## Documentation
+
+- [Product Requirements (PRD)](docs/PRD.md)
+- [Functional Requirements (FRD)](docs/FRD.md)
+- [Technical Requirements (TRD)](docs/TRD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Project Status](docs/PROJECT_STATUS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Handover](docs/HANDOVER.md)
+- [Setup and Development](docs/SETUP.md)
+- [Testing](docs/TESTING.md)
+- [Known Issues](docs/KNOWN_ISSUES.md)
+- [Decisions](docs/DECISIONS.md)
+- [API](docs/API.md) and [Database](docs/DATABASE.md) (both explain why these are not applicable to the current skill package)
 
 ## Design principles
 
@@ -32,6 +47,7 @@ Copy `skills/project-lifecycle-manager/` into the skill directory supported by y
 ## Repository layout
 
 ```text
+AGENTS.md
 skills/project-lifecycle-manager/
   SKILL.md
   references/
@@ -45,14 +61,9 @@ integrations/
 
 ## Project status
 
-The initial portable skill, five lifecycle workflows, documentation templates, repository validator, GitHub Actions validation workflow, and sample project fixture are implemented.
+The portable skill, five lifecycle workflows, documentation templates, repository validator, GitHub Actions validation workflow, and sample project fixture are implemented. The latest observed CI run passed the validator and all three sample unit tests.
 
-- Automated checks validate skill frontmatter, required files, and repository-local Markdown links.
-- CI runs the sample project's unit tests.
-- Manual behavior testing across Codex, Claude Code, and Antigravity is still required before claiming cross-agent compatibility.
-- Platform installation guidance is documented; host-specific behavior should be verified against the linked official documentation.
-
-See [Testing the Skill](docs/TESTING.md) for validation and manual evaluation steps.
+Manual behavior testing across Codex, Claude Code, and Antigravity is still required before claiming cross-agent compatibility. See [Project Status](docs/PROJECT_STATUS.md) and [Testing the Skill](docs/TESTING.md).
 
 ## License
 
