@@ -24,3 +24,7 @@ jobs:
 
       - name: Validate skill
         run: python scripts/validate_skill.py
+
+      - name: Run sample project unit tests
+        run: python -m unittest discover -s tests -v
+        working-directory: examples/sample-project
