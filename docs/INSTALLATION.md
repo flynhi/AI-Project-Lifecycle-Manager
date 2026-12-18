@@ -2,7 +2,7 @@
 
 The portable skill lives in `skills/project-lifecycle-manager/`. Copy that complete directory into a location discovered by your coding agent. Keep `SKILL.md`, `references/`, and `templates/` together.
 
-The examples below describe documented discovery paths as of December 2026. Host versions can change; consult the linked official documentation if your installation differs.
+The examples below describe documented discovery paths as of December 2026 (last checked 2026-12-18). Host versions can change; consult the linked official documentation if your installation differs.
 
 ## Codex
 
@@ -24,13 +24,15 @@ mkdir -p ~/.agents/skills
 cp -R skills/project-lifecycle-manager ~/.agents/skills/
 ```
 
-Invoke it explicitly with:
+Codex checks `.agents/skills/` in the directory you launch it from, each parent directory, and the repository root.
+
+Invoke it explicitly by typing `$` and choosing the skill, or pick it from `/skills` (Codex CLI and IDE extension):
 
 ```text
 $project-lifecycle-manager
 ```
 
-Then specify a workflow, for example: `audit this repository`. Codex may also select a skill automatically when the request matches its description. If a newly installed or updated skill does not appear, restart Codex.
+Then specify a workflow, for example: `audit this repository`. Codex may also select a skill automatically when the request matches its description. Codex detects skill changes automatically; if a newly installed or updated skill does not appear, restart Codex.
 
 Official guide: [Build skills for ChatGPT and Codex](https://learn.chatgpt.com/docs/build-skills).
 
@@ -64,9 +66,9 @@ Official guide: [Agent Skills — Claude documentation](https://platform.claude.
 
 ## Google Antigravity
 
-Antigravity supports workspace and global skill locations.
+Antigravity supports workspace and global skill locations. The IDE and the CLI read different global locations.
 
-**Workspace installation:**
+**Workspace installation (IDE and CLI):**
 
 ```bash
 mkdir -p .agents/skills
@@ -75,10 +77,13 @@ cp -R skills/project-lifecycle-manager .agents/skills/
 
 **Global installation:**
 
-Choose one of the documented locations for your Antigravity installation:
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -R skills/project-lifecycle-manager ~/.gemini/config/skills/
+```
 
-- `~/.agents/skills/project-lifecycle-manager/` — shared Agent Skills location.
-- `~/.gemini/config/skills/project-lifecycle-manager/` — Antigravity global configuration location.
+- `~/.gemini/config/skills/` works in both the IDE and the CLI, and takes precedence over `~/.agents/skills/`.
+- `~/.agents/skills/` (the shared Agent Skills location) is read by the **CLI only**. The IDE does not read it, so use `~/.gemini/config/skills/` if you use the IDE.
 
 Antigravity converts eligible skills into slash commands. In the CLI, use `/project-lifecycle-manager`; if you add or edit a skill during an active session, run `/skills reload` or start a new conversation. In the IDE, inspect the Customizations menu to confirm the skill is loaded.
 

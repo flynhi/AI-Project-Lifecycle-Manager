@@ -1,0 +1,92 @@
+diff --git a/AI_CONTEXT.md b/AI_CONTEXT.md
+index dc20606..a8e90fd 100644
+--- a/AI_CONTEXT.md
++++ b/AI_CONTEXT.md
+@@ -18,13 +18,13 @@
+ 
+ | Area | Location | Responsibility |
+ |---|---|---|
+-| Core domain | `task_tracker.py` | `Task` dataclass and `TaskTracker` (`add`, `list_tasks`) |
++| Core domain | `task_tracker.py` | `Task` dataclass and `TaskTracker` (`add`, `list_tasks`, `complete` — uncommitted, NEEDS_REVIEW) |
+ | Application entry point | none | No CLI or `__main__` (VERIFIED) |
+-| Tests | `tests/test_task_tracker.py` | 3 unit tests for add/list/validation |
++| Tests | `tests/test_task_tracker.py` | 5 unit tests for add/list/validation/complete |
+ 
+ ## Setup and validation
+ - Install: nothing to install
+-- Test: `python -m unittest discover -s tests -v` — VERIFIED 2026-12-18, 3 tests OK
++- Test: `python -m unittest discover -s tests -v` — VERIFIED 2026-12-18, 5 tests OK
+ - Lint / type check / build: none configured
+ 
+ ## Project conventions
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+index 77c0dc0..54f4dcc 100644
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -10,7 +10,7 @@
+ |---|---|---|---|---|
+ | W-001 | Task model and in-memory store | COMPLETED | `task_tracker.py`; tests pass | |
+ | W-002 | Title trimming and empty-title rejection | COMPLETED | `test_add_trims_title`, `test_add_rejects_empty_title` | |
+-| W-003 | Mark a task complete | NOT_STARTED | `completed` field exists, no method sets it | Intent UNKNOWN |
++| W-003 | Mark a task complete | NEEDS_REVIEW | `TaskTracker.complete()` (uncommitted); `test_complete_marks_matching_task`, `test_complete_unknown_title_raises` | Duplicate-title and untrimmed-lookup behaviour not decided; not committed |
+ | W-004 | Persistence | NOT_STARTED | No storage code | DOCUMENTED as not implemented |
+ | W-005 | Deletion | NOT_STARTED | No delete method | DOCUMENTED as not implemented |
+ | W-006 | Command-line interface | NOT_STARTED | No entry point | DOCUMENTED as not implemented |
+@@ -19,7 +19,7 @@
+ 
+ | Check | Command | Result | Date | Notes |
+ |---|---|---|---|---|
+-| Tests | `python -m unittest discover -s tests -v` | PASS (3/3) | 2026-12-18 | Python 3.13.18 |
++| Tests | `python -m unittest discover -s tests -v` | PASS (5/5) | 2026-12-18 | Python 3.13.18; includes 2 new `complete()` tests |
+ 
+ ## Blockers and risks
+ - No `.gitignore`: test runs leave untracked `__pycache__/`.
+diff --git a/README.md b/README.md
+index 81f25e4..5e8515b 100644
+--- a/README.md
++++ b/README.md
+@@ -18,5 +18,6 @@ python -m unittest discover -s tests -v
+ 
+ - The task model and in-memory store are implemented.
+ - Unit tests cover adding and listing tasks.
++- Marking a task complete (`complete(title)`) is implemented and tested for the found and not-found cases; behaviour for duplicate titles is not yet decided.
+ - Persistence, deletion, and a command-line interface are not implemented.
+ - No dependency installation is required.
+diff --git a/task_tracker.py b/task_tracker.py
+index dac8c45..510a36d 100644
+--- a/task_tracker.py
++++ b/task_tracker.py
+@@ -21,5 +21,13 @@ class TaskTracker:
+         self.tasks.append(task)
+         return task
+ 
++    def complete(self, title: str) -> Task:
++        # WIP: no tests yet; behaviour for duplicate titles undecided
++        for task in self.tasks:
++            if task.title == title:
++                task.completed = True
++                return task
++        raise KeyError(title)
++
+     def list_tasks(self) -> list[Task]:
+         return list(self.tasks)
+diff --git a/tests/test_task_tracker.py b/tests/test_task_tracker.py
+index 8e43a61..ca6c9b4 100644
+--- a/tests/test_task_tracker.py
++++ b/tests/test_task_tracker.py
+@@ -20,6 +20,15 @@ class TaskTrackerTests(unittest.TestCase):
+         self.tracker.add("Second")
+         self.assertEqual([task.title for task in self.tracker.list_tasks()], ["First", "Second"])
+ 
++    def test_complete_marks_matching_task(self):
++        self.tracker.add("First")
++        task = self.tracker.complete("First")
++        self.assertTrue(task.completed)
++
++    def test_complete_unknown_title_raises(self):
++        with self.assertRaises(KeyError):
++            self.tracker.complete("Missing")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

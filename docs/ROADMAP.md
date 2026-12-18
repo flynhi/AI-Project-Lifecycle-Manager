@@ -8,10 +8,8 @@
 | ID | Outcome | Priority | Dependencies | Acceptance evidence |
 |---|---|---:|---|---|
 | R-001 | Manually test all five workflows in Codex | P0 | Agent access and sample fixture | Completed evaluation record with version, prompts, observed behavior, and results |
-| R-002 | Manually test all five workflows in Claude Code | P0 | Agent access and sample fixture | Completed evaluation record |
+| R-002 | Manually test all five workflows in Claude Code | P0 | Local Claude Code for the discovery check | Completed evaluation record. First record done 2026-12-18; slash-command discovery still to check |
 | R-003 | Manually test all five workflows in Antigravity | P0 | Agent access and sample fixture | Completed evaluation record |
-| R-004 | Update PR description to reflect current CI | P1 | Human review of this audit | PR body accurately records CI pass and remaining manual tests |
-| R-012 | Decide how PR #1 lands on `main` (squash recommended, see KI-006/KI-008) | P1 | Owner decision | `main` contains the skill package and CI passes on `main` |
 
 ## Next
 
@@ -40,3 +38,6 @@
 - C-004: Installation, commands, architecture, contributing, and testing documentation.
 - C-005: Basic validator, CI workflow, and sample project fixture.
 - C-006: Latest observed CI run passed on audited branch head.
+- C-007 (R-012): PR #1 squash-merged; `main` holds the skill package and CI passes on `main` (2026-12-18).
+- C-008 (R-004): Dropped. PR #1 is merged, so its description no longer needs updating.
+- C-009: Cross-agent run guide and helper script (`docs/compatibility/`, `scripts/plm-test.sh`).

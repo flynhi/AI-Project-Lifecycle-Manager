@@ -3,10 +3,8 @@
 - Prepared: 2026-12-18
 - Prepared by: AI-assisted audit (two passes: remote GitHub audit, then fresh-clone audit with local test runs)
 - Repository: `flynhi/AI-Project-Lifecycle-Manager` (public)
-- Implementation branch: `test/chatgpt-write-access`, head `e63745815a09eab537c47b76db8aeb359330cec0`
-- Handover documentation branch: `claude/project-thread-tify8s` (based on the head above; documentation and `.gitignore` only)
-- Base branch: `main` at `5d83ecce3b9c2211590c4a66c15d55db32bedc64` (contains only `README.md` and `LICENSE`)
-- Pull request: [#1 — feat: establish project lifecycle manager foundation](https://github.com/flynhi/AI-Project-Lifecycle-Manager/pull/1), OPEN, not merged
+- Branch: `main` at `43b1097d566f01b2c402a56bb25a4526268a85e5`, the squash merge of [PR #1](https://github.com/flynhi/AI-Project-Lifecycle-Manager/pull/1) (2026-12-18). PR #1 included this handover package, merged into it first via [PR #2](https://github.com/flynhi/AI-Project-Lifecycle-Manager/pull/2).
+- Former implementation branch: `test/chatgpt-write-access` (merged; kept until the owner deletes it)
 - Companion repository: [`flynhi/agent-architect`](https://github.com/flynhi/agent-architect), a separate skill (`work-start`) by the same owner; it has its own handover
 - Working tree: fresh clone was clean. The owner's own machine was not inspected (UNKNOWN).
 
@@ -23,19 +21,20 @@ Details: [PRD](PRD.md), [FRD](FRD.md), [TRD](TRD.md), [Architecture](ARCHITECTUR
 
 ## B. Current state
 
-Overall status: **IN_PROGRESS**. The foundation is built and passes automated checks; the core product promise (cross-agent behavior) is not yet evidenced, and nothing is merged to `main`.
+Overall status: **IN_PROGRESS**. The foundation is on `main` and passes CI. Cross-agent behavior is evidenced for Claude Code only (one manual run); Codex and Antigravity are not yet tested.
 
 | Area | Status | Evidence |
 |---|---|---|
 | Skill entry point, five workflows, evidence/status and safety references (FR-001 to FR-007) | COMPLETED as instructions | `skills/project-lifecycle-manager/` |
 | Four templates | COMPLETED | `skills/project-lifecycle-manager/templates/` |
 | Validator + CI (FR-008) | COMPLETED | CI run `50277897782` passed; re-run locally 2026-12-18: PASS |
-| Sample fixture (FR-009) | IN_PROGRESS | 3/3 unit tests pass locally; no evaluation records yet |
-| Cross-host verification (FR-010) | NOT_STARTED | No records for Codex, Claude Code, Antigravity |
+| Sample fixture (FR-009) | COMPLETED | 3/3 unit tests pass; used for the Claude Code run |
+| Cross-host verification (FR-010) | IN_PROGRESS | [Claude Code record](compatibility/claude-code-2026-12-18.md); Codex, Antigravity not run |
 | Official Agent Skills validation | NOT_STARTED | Not run |
-| Merge to `main` / release | NOT_STARTED | PR #1 open; no tags or releases |
+| Merge to `main` | COMPLETED | PR #1 squash-merged; CI run `50287624293` passed on `main` |
+| Release / tag | NOT_STARTED | No tags or releases |
 
-Known problems: see [Known Issues](KNOWN_ISSUES.md) (KI-001 to KI-011). The most important are KI-001 (cross-host behavior unverified), KI-003 (stale PR description) and KI-008 (everything still on a branch named `test/...`).
+Known problems: see [Known Issues](KNOWN_ISSUES.md) (KI-001 to KI-011). The most important open one is KI-001 (cross-host behavior only partly verified).
 
 ## C. Technical environment
 
@@ -82,20 +81,20 @@ Full log: [DECISIONS.md](DECISIONS.md). Do not change these without the owner's 
 5. ADR-005 Safe by default: no commit, push, merge, release, deploy, delete, or history rewrite without explicit authorization.
 6. ADR-006 The product is a skill package, not a service.
 
-Open decisions for the owner: how PR #1 lands (R-012), `AGENTS.md` vs `AI_CONTEXT.md` as the default context file (R-013), relationship with `work-start` (R-014).
+Open decisions for the owner: `AGENTS.md` vs `AI_CONTEXT.md` as the default context file (R-013), relationship with `work-start` (R-014).
 
 ## F. Outstanding work
 
 | ID | Description | Priority | Status | Dependencies | Relevant files | Expected outcome | Acceptance criteria |
 |---|---|---|---|---|---|---|---|
-| T-01 | Review and merge this handover branch into the PR branch (or PR #1) | P0 | NEEDS_REVIEW | Owner review | `docs/`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `.gitignore` | Handover docs live in the repo | Validator passes; owner approves |
-| T-02 | Manual evaluation in Claude Code (5 workflows) | P0 | NOT_STARTED | Claude Code access | `docs/TESTING.md`, `examples/sample-project/` | 5 evaluation records | Each record lists version, prompt, expected behavior met, incorrect claims, files changed |
+| T-01 | Review and merge this handover branch into the PR branch (or PR #1) | P0 | COMPLETED | Owner review | `docs/`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `.gitignore` | Handover docs live in the repo | Validator passes; owner approves |
+| T-02 | Manual evaluation in Claude Code (5 workflows) | P0 | IN_PROGRESS (5/5 met; discovery check left) | Claude Code access | `docs/TESTING.md`, `examples/sample-project/` | 5 evaluation records | Each record lists version, prompt, expected behavior met, incorrect claims, files changed |
 | T-03 | Manual evaluation in Codex | P0 | NOT_STARTED | Codex access | same | 5 records | same |
 | T-04 | Manual evaluation in Antigravity | P0 | NOT_STARTED | Antigravity access | same | 5 records | same |
 | T-05 | Fix skill text for any failures found in T-02 to T-04 | P0 | NOT_STARTED | T-02 to T-04 | `skills/project-lifecycle-manager/` | Instructions corrected | Failing scenario re-run passes; validator passes |
 | T-06 | Run the official Agent Skills validator | P1 | NOT_STARTED | Validator availability | `SKILL.md` | Recorded result and version | Result recorded in `PROJECT_STATUS.md` |
-| T-07 | Update PR #1 description (KI-003) | P1 | NOT_STARTED | Owner approval to edit PR | PR #1 | Accurate PR body | States CI pass, local re-run, manual tests pending |
-| T-08 | Decide merge strategy and merge PR #1 (KI-006, KI-008) | P1 | BLOCKED | Owner decision, T-01 | — | Skill on `main` | CI passes on `main` |
+| T-07 | Update PR #1 description (KI-003) | P1 | DEPRECATED (PR merged) | Owner approval to edit PR | PR #1 | Accurate PR body | States CI pass, local re-run, manual tests pending |
+| T-08 | Decide merge strategy and merge PR #1 (KI-006, KI-008) | P1 | COMPLETED (squash merge) | Owner decision, T-01 | — | Skill on `main` | CI passes on `main` |
 | T-09 | Harden validator (KI-009) | P2 | NOT_STARTED | T-06 findings | `scripts/validate_skill.py` | Robust parsing | Negative test cases added and passing |
 | T-10 | Decide default context file name (KI-010) | P2 | NOT_STARTED | Owner decision | `SKILL.md`, `references/project-init.md`, `templates/AI_CONTEXT.md` | Consistent guidance | Docs and templates agree |
 | T-11 | Pin Python range / action versions in CI (KI-005) | P3 | NOT_STARTED | — | `.github/workflows/validate-skill.yml` | Reproducible CI | Documented supported Python range |
@@ -103,11 +102,11 @@ Open decisions for the owner: how PR #1 lands (R-012), `AGENTS.md` vs `AI_CONTEX
 ## G. Immediate next steps
 
 1. Run `git status` and `git log -1` on your checkout; preserve any local changes.
-2. Check out `claude/project-thread-tify8s` (or the branch the owner merged it into) and read this file, `AGENTS.md`, `PROJECT_STATUS.md`.
+2. Check out `main` and read this file, `AGENTS.md`, `PROJECT_STATUS.md`.
 3. Run both automated checks (section C) and confirm they pass before touching anything.
-4. T-02: install the skill in Claude Code (`.claude/skills/project-lifecycle-manager/`) and run the five scenarios in `docs/TESTING.md` against `examples/sample-project/` on a scratch copy.
-5. Record the five results using the evaluation record format in `docs/TESTING.md` (add a "Results" section there).
-6. T-03 and T-04: repeat in Codex and Antigravity if you have access; otherwise mark BLOCKED with the reason.
+4. T-03 and T-04: run [compatibility/RUN_GUIDE.md](compatibility/RUN_GUIDE.md) in Codex and Antigravity (`scripts/plm-test.sh` builds the scratch copy). If you have no access, mark BLOCKED with the reason.
+5. Record each run as `docs/compatibility/<host>-<date>.md` and add it to the table in `docs/TESTING.md`.
+6. T-02: finish Claude Code by checking `/project-lifecycle-manager` appears and running the takeover in a new session.
 7. T-05: fix only instructions proven wrong by a recorded failure; re-run that scenario.
 8. Update `PROJECT_STATUS.md`, `KNOWN_ISSUES.md`, `CHANGELOG.md` to match.
 9. T-06: run the official validator if available and record the result.
@@ -118,7 +117,7 @@ Open decisions for the owner: how PR #1 lands (R-012), `AGENTS.md` vs `AI_CONTEX
 - **Start with:** `AGENTS.md` → this file → `PROJECT_STATUS.md` → `TESTING.md` → `skills/project-lifecycle-manager/SKILL.md`.
 - **Most important files:** `SKILL.md`, the seven references, `scripts/validate_skill.py`, `docs/TESTING.md`.
 - **Implement next:** manual evaluation (T-02 to T-05). Do not add new features or workflows before that.
-- **Avoid changing without approval:** label sets, safety rules, skill name/directory, ADRs, Git history, PR #1 state.
+- **Avoid changing without approval:** label sets, safety rules, skill name/directory, ADRs, Git history, releases and tags.
 - **Test changes:** run the validator and fixture tests after every change; for skill text changes, re-run the affected manual scenario.
 - **Verify success:** CI green; evaluation records exist; status docs agree with each other and with the code.
 
