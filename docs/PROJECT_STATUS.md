@@ -65,7 +65,7 @@ Latest observed CI run on `main`: https://github.com/flynhi/AI-Project-Lifecycle
 ## Next actions
 
 1. Antigravity: confirm the skill in Customizations and record the version (needs the owner; GUI).
-2. Make running the documented tests explicit in the audit/handoff/takeover/sync references, and state that sync must not edit code or README; then re-run Codex.
+2. Re-run Codex audit and sync to confirm the 2026-12-18 skill fixes (explicit test run in audit and sync; sync edits docs only).
 3. Record each run in `docs/compatibility/` and update the table in [TESTING.md](TESTING.md#cross-agent-runs).
 4. Fix skill text only where a recorded run fails.
 5. Run the official Agent Skills validator and record its version/result.
